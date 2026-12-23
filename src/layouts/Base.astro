@@ -2,6 +2,7 @@
 // Shell of every page: head, header with menu, footer, sticky sign-up bar, cookie bar.
 import MENU from '../data/menu.json';
 import v from '../data/versions.json';
+import affil from '../data/affiliate.json';
 import Logo from './Logo.astro';
 import { partneri, odkaz } from '../lib/partneri';
 import { suhrn } from '../lib/akcie';
@@ -19,6 +20,10 @@ const menu = (MENU as [string, string, [string, string][]?][]).map(([n, h, s]) =
 const x = startData(partner)[0];
 const GA = 'G-1LZ0C9PZ1R';
 const consent = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('sp_cookie')==='ano'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}";
+// Analytics after the page is drawn: gtag() only queues until then, nothing is lost. A prerendered page is not a visit until it is shown.
+const analytics = `gtag('js',new Date());gtag('config','${GA}',{});(function(){function s(){var e=document.createElement('script');e.async=true;e.src='https://www.googletagmanager.com/gtag/js?id=${GA}';document.head.appendChild(e);}function i(){window.requestIdleCallback?requestIdleCallback(s,{timeout:1500}):setTimeout(s,200);}function l(){document.readyState==='complete'?i():addEventListener('load',i);}document.prerendering?document.addEventListener('prerenderingchange',l,{once:true}):l();})();`;
+// Chrome prepares the page the visitor is about to open. Never the affiliate redirects: that would count as a click for the partner.
+const speculation = JSON.stringify({ prerender: [{ source: 'document', eagerness: 'moderate', where: { and: [{ href_matches: '/*' }, { not: { href_matches: [...Object.keys(affil).flatMap((k) => [`/${k}`, `/${k}/`]), '/bonus/*', '/embed/*', '/feed/*', '/wp-content/*', '/*\\?*'] } }, { not: { selector_matches: '[target=_blank],[rel~=nofollow],[rel~=sponsored],[data-sp-klik]' } }] } }] });
 const footer = [['Free spiny dnes', '/free-spiny-dnes/'], ['Za registráciu', '/free-spiny-za-registraciu/'], ['Bonus bez vkladu', '/bonus-bez-vkladu/'], ['Promo kódy', '/promo-kody/'], ['Automaty zdarma', '/automaty-zdarma/'], ['Nové online casino', '/nove-online-casino/'], ['Najlepšie online casino', '/casina/'], ['Zoznam všetkých casín', '/online-kasina/'], ['Všetky bonusy', '/bonusy/']];
 const checked = suhrn.import ? `${dmy(suhrn.import)} o ${parts(suhrn.import).time}` : dmy();
 ---
@@ -34,16 +39,15 @@ const checked = suhrn.import ? `${dmy(suhrn.import)} o ${parts(suhrn.import).tim
 <script is:inline set:html={consent}></script>
 <Fragment set:html={head} />
 <link rel="alternate" type="application/rss+xml" title="RSS kanál: Spiny »" href="https://spiny.sk/feed/">
-<link rel="preload" href={`${T}fonts/bricolage-normal-latin.woff2`} as="font" type="font/woff2" crossorigin>
-<link rel="preload" href={`${T}fonts/figtree-normal-latin.woff2`} as="font" type="font/woff2" crossorigin>
+{['bricolage-normal-sk', 'figtree-normal-sk', 'bricolage-normal-sk-ext', 'figtree-normal-sk-ext'].map((f) => <link rel="preload" href={`${T}fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin>)}
 <meta name="theme-color" content="#16120e">
 <link rel="dns-prefetch" href="//go.affilmaster.com">
 <link rel="dns-prefetch" href="//www.tipsport.sk">
 <link rel="dns-prefetch" href="//record.affiliates.allwyn.sk">
 <link rel="dns-prefetch" href="//record.kajotintacto.sk">
 <link rel="stylesheet" href={`${T}main.css?ver=${v.css}`}>
-<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA}`}></script>
-<script is:inline set:html={`gtag('js',new Date());gtag('config','${GA}',{});`}></script>
+<script is:inline set:html={analytics}></script>
+<script is:inline type="speculationrules" set:html={speculation}></script>
 </head>
 <body class={`${body} sp`.trim()}>
 <a class="sp-skip" href="#obsah">Preskočiť na obsah</a>

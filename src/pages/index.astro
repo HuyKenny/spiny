@@ -16,7 +16,7 @@ const faqHtml = `<div class="sp-faq">${faq.map(([q, a]) => `<details><summary>${
 ---
 <Base head={docHead(doc)} path="/" body="home">
 <section class="sp-hero">
-  <div class="sp-hero__foto"><img class="" src={`${I}kolotoc-800.webp`} srcset={set('kolotoc')} sizes="100vw" alt="Roztočený kolotoč v noci — svetlá rozmazané pohybom" loading="eager" decoding="async" fetchpriority="high"></div>
+  <div class="sp-hero__foto"><picture><source type="image/avif" srcset={set('kolotoc').replaceAll('.webp', '.avif')} sizes="100vw"><img class="" src={`${I}kolotoc-800.webp`} srcset={set('kolotoc')} sizes="100vw" alt="Roztočený kolotoč v noci — svetlá rozmazané pohybom" loading="eager" decoding="async" fetchpriority="high"></picture></div>
   <div class="sp-obal sp-hero__in">
     <div class="sp-hero__text">
       <p class="sp-razitko" aria-label="Dnešný dátum"><span>{DAYS[TODAY.wd - 1]}</span><b>{dm()}</b></p>

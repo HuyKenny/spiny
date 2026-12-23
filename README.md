@@ -12,6 +12,7 @@ Static site (Astro 7) on Cloudflare Pages: free spins and bonuses of licensed Sl
 | Partners, menu, FAQ, internal link clusters | `src/lib/partneri.ts`, `src/data/{menu,home-faq,zhluky}.json` |
 | Templates | `src/components`, `src/layouts/Base.astro`, render helpers `src/lib/*.ts` |
 | Styles, script | `src/styles/*.css`, `src/client/main.js` (joined and versioned by `scripts/build-static.mjs`) |
+| Speed | `scripts/inline-css.mjs` puts only the rules a page uses into its HTML (runs inside `astro build`), `fonts.css` = Slovak subset + full files as a fallback, analytics starts after load, links are prerendered except affiliate redirects (`Base.astro`) |
 
 - Titles of the homepage, `/free-spiny-dnes/`, lottery pages and draw pages are computed at build time (`src/lib/head.ts`, `src/lib/loterie.ts`).
 - An offer that ends between two builds is hidden in the browser (`data-do`).

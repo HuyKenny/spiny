@@ -17,6 +17,8 @@ for (const f of all.filter((f) => /sitemap[^/]*\.xml$/.test(f))) for (const m of
 for (const f of html) {
 	const h = rd(f), p = '/' + f.slice(5).replace(/index\.html$/, ''), is404 = f === 'dist/404.html', text = h.replace(/<script[\s\S]*?<\/script>/g, '');
 	const t = /<title>([^<]+)<\/title>/.exec(h)?.[1], index = !/name="robots" content="[^"]*noindex/.test(h), can = /rel="canonical" href="([^"]+)"/.exec(h)?.[1];
+	if (/rel="stylesheet"/.test(h) || !/<style>@font-face/.test(h)) E('css not inlined', p);
+	if (/<script[^>]+src="https?:\/\/(?!spiny\.sk)/.test(h)) E('third-party script before the page is drawn', p);
 	if (!t) E('title', p); if ((h.match(/<h1\b/g) || []).length !== 1) E('h1', p);
 	if (index) { if (can !== H + p) E('canonical', p); if (!smap.has(p)) E('not in sitemap', p); if (titles.has(t)) E('duplicate title', `${p} = ${titles.get(t)}`); titles.set(t, p); if (!/name="description" content="[^"]{40,}"/.test(h)) E('description', p); }
 	else if (smap.has(p)) E('noindex in sitemap', p);

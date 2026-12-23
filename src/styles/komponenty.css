@@ -1,6 +1,7 @@
 /* ===== Hero ================================================ */
 .sp-hero { position: relative; background: var(--ink); color: var(--papier); overflow: hidden; border-bottom: 2px solid var(--ink); }
-.sp-hero__foto { position: absolute; inset: 0; }
+.sp-hero__foto { position: absolute; inset: 0; isolation: isolate; }
+.sp-hero__foto picture { display: contents; }
 .sp-hero__foto img { width: 100%; height: 100%; object-fit: cover; opacity: .2; }
 .sp-hero__in { position: relative; display: grid; gap: 40px; padding-top: clamp(36px, 6vw, 72px); padding-bottom: clamp(44px, 7vw, 84px); }
 @media (min-width: 980px) {
@@ -31,7 +32,8 @@
 }
 .sp-razitko span { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .sp-razitko b { font: 800 1.45rem var(--font-h); display: block; }
-@media (min-width: 980px) { .sp-hero__text { position: relative; } .sp-hero:not(.sp-hero--uzky) .sp-razitko { position: absolute; right: 0; top: -6px; } }
+@media (min-width: 980px) { .sp-hero__text { position: relative; } .sp-hero:not(.sp-hero--uzky) .sp-razitko { position: absolute; right: -24px; top: -34px; } }
+@media (min-width: 980px) and (max-width: 1199px) { .sp-hero:not(.sp-hero--uzky) .sp-razitko { display: none; } }
 
 /* valce s číslom spinov */
 .sp-valce { display: flex; align-items: center; gap: 6px; margin: 22px 0 18px; }

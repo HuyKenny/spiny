@@ -12,5 +12,5 @@
     "dev": "astro dev"
   },
   "dependencies": { "astro": "7.3.8" },
-  "devDependencies": { "wrangler": "^4.151.3" }
+  "devDependencies": { "postcss": "8.5.35", "wrangler": "^4.151.3" }
 }

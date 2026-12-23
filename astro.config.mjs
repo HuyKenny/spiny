@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { inlineCss } from './scripts/inline-css.mjs';
 
 // Static build → Cloudflare Pages ($0). Every old WordPress URL ends with "/" — keep it.
 export default defineConfig({
@@ -10,4 +11,5 @@ export default defineConfig({
 	compressHTML: false,
 	prefetch: false,
 	devToolbar: { enabled: false },
+	integrations: [{ name: 'inline-css', hooks: { 'astro:build:done': ({ logger }) => { logger.info(inlineCss()); } } }],
 });
