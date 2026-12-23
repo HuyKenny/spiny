@@ -34,6 +34,8 @@ export const vceraPath = (hra: string) => `/${hra}-vysledky-vcera/`;
 const archivPath = (hra: string) => `/${hra}-vysledky-archiv/`;
 const overPath = (hra: string) => (['loto', 'eurojackpot', 'euromiliony', 'keno-10'].includes(hra) ? `/${hra}-overenie-tipu/` : '/overenie-tipu/');
 
+/** Brand suffix only when the title still fits in ~60 characters. */
+const znacka = (t: string) => ([...t].length <= 49 ? t + ' | Spiny.sk' : t);
 const gule = (c: number[], cls = '') => c.map((n) => `<span class="sp-gula ${cls}">${n}</span>`).join('');
 const jack = (s: string) => s.replace(/,00 €$/, ' €');
 const cisla = (t: Tah) => t.cisla.join(', ') + (t.doplnkove.length ? ' + ' + t.doplnkove.join(', ') : '');
@@ -111,17 +113,28 @@ export function hubHtml() {
 }
 export function hubMeta() {
 	const d = KLUCE.map((k) => posledne(k)?.datum ?? '').sort().at(-1)!;
-	return { t: `Výsledky lotérií ${lotDmy(d)}: Loto, Eurojackpot, Keno | Spiny.sk`, d: `Výsledky lotérií TIPOS po žrebovaní ${lotWords(d, false)}: Loto, Loto 5 z 35, Eurojackpot, Euromilióny, Keno 10, Extra výplata a Všetko alebo nič na jednom mieste.` };
+	return { t: `Výsledky lotérií TIPOS ${lotDmy(d)}: Loto, Keno | Spiny.sk`, d: `Výsledky lotérií TIPOS z ${lotWords(d, false)}: Loto, Loto 5 z 35, Eurojackpot, Euromilióny, Keno 10, Extra výplata a Všetko alebo nič.` };
 }
 
-/** Full archive table (up to 120 draws). */
+// Draws by year since 2022 from data/historia (refreshed weekly); the 120 newest are already in the main table.
+const historia = import.meta.glob<Record<string, Zreb>>('../../data/historia/*.json', { eager: true, import: 'default' });
+function rokyHtml(hra: string, a: Zreb[]) {
+	const n = esc(HRY[hra].nazov), od = a.at(-1)!.datum, j = a.some((z) => z.joker);
+	const roky = Object.entries(historia).map(([f, d]) => [f.match(/\/([^/]+)-(\d{4})\.json$/)!, d] as const).filter(([m]) => m[1] === hra && (hra !== 'keno-10' || Number(m[2]) >= 2025))   // daily game: keep the page light
+		.map(([m, d]) => ({ rok: m[2], z: Object.values(d).filter((z) => z.datum < od).sort((x, y) => (x.datum < y.datum ? 1 : -1)) }))
+		.filter((r) => r.z.length).sort((x, y) => Number(y.rok) - Number(x.rok));
+	return roky.length ? `<div class="spiny-prose" id="roky"><h2>${n} výsledky podľa rokov</h2><p>Staršie žrebovania, ktoré už nie sú v tabuľke vyššie. Rozbaľ rok a nájdi dátum zo svojho tiketu. Celú históriu si môžeš stiahnuť aj ako <a href="${url('/vysledky-loterii/data/')}">CSV tabuľku</a>.</p></div><div class="spiny-faq">`
+		+ roky.map(({ rok, z }) => `<details><summary>${n} výsledky ${rok} (počet žrebovaní: ${z.length})</summary><div>${table(['Dátum', 'Vyžrebované čísla', ...(j ? ['Joker'] : [])], z.map((x) => [lotDmy(x.datum), riadok(x), ...(j ? [esc(x.joker)] : [])]), ' sp-lot__archiv--plny')}</div></details>`).join('') + '</div>' : '';
+}
+
+/** Full archive: up to 120 latest draws in detail, then older years. */
 export function archivHtml(hra: string) {
 	const a = archiv(hra);
 	if (!a.length) return '';
 	const j = a.some((z) => z.joker), jp = a.some((z) => z.jackpot);
 	return table(['Dátum', 'Vyžrebované čísla', ...(j ? ['Joker'] : []), ...(jp ? ['Jackpot'] : []), 'Najvyššia výhra'],
 		a.map((z) => [esc(lotWords(z.datum, false)), riadok(z), ...(j ? [esc(z.joker)] : []), ...(jp ? [esc(z.jackpot)] : []), esc(z.top)]), ' sp-lot__archiv--plny')
-		+ `<p class="sp-lot__pozn">Archív obsahuje ${a.length} posledných žrebovaní, najnovšie hore. Údaje preberáme z oficiálnych výsledkov TIPOS.</p>`;
+		+ `<p class="sp-lot__pozn">Archív obsahuje ${a.length} posledných žrebovaní, najnovšie hore. Údaje preberáme z oficiálnych výsledkov TIPOS.</p>` + rokyHtml(hra, a);
 }
 
 const obal = (meta: string, h1: string, body: string, po = '') =>
@@ -147,7 +160,7 @@ export function denPage(hra: string, i: number): Virtual {
 		+ faq([[`Aké čísla padli v ${n} ${lotDmy(z.datum)}?`, `${plne(z)}${z.joker ? '. Joker: ' + z.joker : ''}.`],
 			['Dokedy môžem uplatniť výhru?', `Lehota na uplatnenie výhry je 60 dní. Podrobnosti nájdeš v našom texte <a href="${url('/ako-skontrolovat-tiket-tipos-a-kedy-ho-vyplatit/')}">ako skontrolovať tiket TIPOS a kedy ho vyplatiť</a>.`],
 			['Odkiaľ sú čísla?', 'Z oficiálnych výsledkov TIPOS, ktoré preberáme po každom žrebovaní. Rozhodujú vždy údaje TIPOS.']]);
-	return { path, t: `${N} výsledky ${lotDmy(z.datum)}: čísla a výhry | Spiny.sk`, d: cut(d), lastmod: z.datum, crumbs: crumbs(hra, `${N} ${lotDmy(z.datum)}`, path),
+	return { path, t: znacka(`${N} výsledky ${lotDmy(z.datum)}: čísla a výhry`), d: cut(d), lastmod: z.datum, crumbs: crumbs(hra, `${N} ${lotDmy(z.datum)}`, path),
 		html: obal('Výsledky lotérie TIPOS', `${n} výsledky <span>${esc(lotWords(z.datum, false))}</span>`, body, zive('Kým čakáš na ďalšie žrebovanie: free spiny platné dnes', mriezka(platne(), { filtre: false, limit: 3, miesto: 'loteria-den-' + hra }), { mini: true, viac: 'text' })) };
 }
 
@@ -157,8 +170,7 @@ export function vceraPage(hra: string): Virtual | null {
 	if (!z) return null;
 	const N = HRY[hra].nazov, n = esc(N), c = z.tahy[0].cisla, dop = z.tahy[0].doplnkove, path = vceraPath(hra);
 	const je = z.datum === new Date((TODAY.day - 1) * 864e5).toISOString().slice(0, 10);
-	let t = `${N} výsledky včera: ${je ? 'čísla zo ' : 'posledné žrebovanie '}${lotDm(z.datum)}`;
-	if ([...t].length <= 55) t += ' | Spiny.sk';
+	const t = znacka(`${N} výsledky včera: ${je ? 'čísla zo ' : 'posledné žrebovanie '}${lotDm(z.datum)}`);
 	const d = `${je ? 'Včerajšie ' : 'Posledné '}${N} výsledky (${lotWords(z.datum, false)}): ${c.slice(0, 8).join(', ')}${c.length > 8 ? '…' : ''}${dop.length ? ' + ' + dop.join(', ') : ''}${z.joker ? ', Joker ' + z.joker : ''}. Tabuľka výhier a predchádzajúce žrebovania.`;
 	const body = '<p>' + (je ? `Včera, ${esc(lotWords(z.datum))}, sa žrebovalo <strong>${n}</strong>. Padli čísla <strong>` : `${n} sa včera nežrebovalo. Posledné žrebovanie pred dneškom bolo ${esc(lotWords(z.datum))} a padli v ňom čísla <strong>`)
 		+ `${plne(z)}</strong>${z.joker ? ` a Joker <strong>${z.joker}</strong>` : ''}.${z.jackpot ? ` Jackpot: ${esc(jack(z.jackpot))}.` : ''}</p>`
@@ -185,7 +197,7 @@ const frame = (hra: string) => `<iframe src="${url(`/embed/${hra}/`)}" width="10
 export const csvPath = (hra: string) => `/wp-content/uploads/loterie-data/${hra}.csv`;
 
 export const widgetPage = (): Virtual => ({
-	path: '/vysledky-loterii/widget/', crumbs: [], t: 'Widget výsledkov lotérií TIPOS na váš web: Loto, Eurojackpot, Keno | Spiny.sk',
+	path: '/vysledky-loterii/widget/', crumbs: [], t: 'Widget výsledkov lotérií TIPOS na váš web | Spiny.sk',
 	d: 'Zadarmo vložiteľný widget s posledným žrebovaním Loto, Eurojackpot, Euromilióny, Keno 10 a ďalších hier TIPOS. Stačí skopírovať kód na váš web.',
 	html: obal('Pre webmasterov a blogerov', 'Widget <span>výsledkov lotérií TIPOS</span> na váš web',
 		'<p>Potrebuješ na webe aktuálne výsledky Lota, Eurojackpotu alebo Kena? Skopíruj kód nižšie. Widget je zadarmo, ukáže vždy posledné žrebovanie a aktualizuje sa sám po každom žrebovaní TIPOS. Jedinou podmienkou je ponechať odkaz so zdrojom pod widgetom.</p><p>Čísla preberáme z oficiálnych výsledkov TIPOS. Pred výplatou si tiket vždy over priamo v TIPOS. Hráčom pod 18 rokov hazardné hry nepatria.</p>'
@@ -194,7 +206,7 @@ export const widgetPage = (): Virtual => ({
 });
 export const dataPage = (): Virtual => {
 	const rok = TODAY.y, path = '/vysledky-loterii/data/';
-	return { path, crumbs: [], t: `Výsledky lotérií TIPOS ako CSV: otvorené dáta 2022–${rok} | Spiny.sk`,
+	return { path, crumbs: [], t: `Výsledky lotérií TIPOS v CSV: dáta 2022–${rok} | Spiny.sk`,
 		d: 'Stiahni si históriu žrebovaní Loto, Loto 5 z 35, Eurojackpot, Euromilióny, Keno 10, Extra výplata a Všetko alebo nič ako CSV. Zdroj: oficiálne výsledky TIPOS.',
 		ld: [{ '@context': 'https://schema.org', '@type': 'Dataset', name: `Výsledky číselných lotérií TIPOS 2022–${rok}`, description: 'História žrebovaní Loto, Loto 5 z 35, Eurojackpot, Euromilióny, Keno 10, Extra výplata a Všetko alebo nič: dátum, vyžrebované čísla, Joker, jackpot, najvyššia výhra.',
 			url: url(path), inLanguage: 'sk', temporalCoverage: '2022-01-01/..', creator: { '@type': 'Organization', name: 'Spiny.sk', url: url('/') }, isBasedOn: 'https://www.tipos.sk/',

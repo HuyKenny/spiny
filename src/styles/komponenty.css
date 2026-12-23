@@ -240,6 +240,7 @@
 .sp-lot__archiv { overflow-x: auto; max-width: 860px; }
 .sp-lot__archiv table { width: 100%; border-collapse: collapse; background: var(--ink-2); border-radius: 12px; overflow: hidden; font-size: .93rem; }
 .sp-lot__archiv th, .sp-lot__archiv td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #3d3329; white-space: nowrap; }
+.sp-lot__archiv td { color: var(--papier); }   /* also outside the dark .sp-lot band (archive pages) */
 .sp-lot__archiv th { color: var(--citron); font-family: var(--font-h); }
 .sp-lot__stat { margin: 22px 0 0; color: #d9cdb8; }
 .sp-lot__stat small { color: #a99c88; }
@@ -534,3 +535,16 @@
 .sp-clanok__obr img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--ink); border-radius: var(--r); box-shadow: var(--tien-maly); background: var(--papier-2); }
 .sp-clanok__obr figcaption { margin-top: 8px; font-size: .78rem; color: var(--seda); }
 .sp-clanok-karta__obr { display: block; width: calc(100% + 36px); max-width: none; margin: -18px -18px 4px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 2px solid var(--ink); border-radius: calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0; background: var(--papier-2); }
+
+/* Matrices (Keno pay table, blackjack strategy): stay a real table on mobile, scroll sideways, first column stuck. */
+.wp-block-table.is-mriezka table { display: table !important; border: 2px solid var(--ink); background: var(--biela); }
+.wp-block-table.is-mriezka table thead { position: static !important; }
+.wp-block-table.is-mriezka table tbody { display: table-row-group !important; }
+.wp-block-table.is-mriezka table tr { display: table-row !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; background: none !important; }
+.wp-block-table.is-mriezka table td, .wp-block-table.is-mriezka table th { display: table-cell !important; padding: 9px 7px; text-align: center; white-space: nowrap; border-bottom: 1.5px solid var(--ciara); }
+.wp-block-table.is-mriezka table td::before { content: none !important; }
+.wp-block-table.is-mriezka table td:first-child, .wp-block-table.is-mriezka table th:first-child { position: sticky; left: 0; background: var(--papier-2); font-weight: 700; text-align: left; }
+
+/* Lottery archive by year */
+#roky { margin-top: 40px; }
+#roky + .spiny-faq > details { min-width: 0; }

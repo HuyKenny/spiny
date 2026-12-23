@@ -9,7 +9,7 @@ export interface Meta { t: string; d: string }
 /** Pages with daily data carry the date, the number of offers or the last draw in title and description. */
 export function meta(doc: Doc): Meta {
 	const live = `Dnešné free spiny a bonusy zo slovenských licencovaných casín: ${suhrn.akcii} akcií od ${suhrn.partnerov} casín, aktualizované ${dmy()}. Podmienky a hodnota spinu prehľadne.`;
-	if (doc.path === '/') return { t: `Spiny.sk – free spiny a casino bonusy zo SK casín (${suhrn.akcii} akcií dnes)`, d: live };
+	if (doc.path === '/') return { t: `Free spiny a casino bonusy dnes: ${suhrn.akcii} akcií | Spiny.sk`, d: live };
 	if (doc.slug === 'free-spiny-dnes') return { t: `Free spiny dnes ${dateWords()} (${suhrn.akcii} akcií) | Spiny.sk`, d: live };
 	if (doc.slug === 'vysledky-loterii') return hubMeta();
 	return (doc.type === 'page' && HRY[doc.slug] && loteriaMeta(doc.slug)) || { t: doc.seo_title, d: doc.description };
