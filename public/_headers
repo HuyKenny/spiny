@@ -1,8 +1,12 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-/wp-content/themes/*
+/wp-content/themes/spiny-child/assets/main.*
   Cache-Control: public, max-age=31536000, immutable
+/wp-content/themes/spiny-child/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/wp-content/themes/spiny-child/assets/i*
+  Cache-Control: public, max-age=2592000
 /wp-content/plugins/*
   Cache-Control: public, max-age=2592000
 /wp-content/uploads/20*
@@ -14,7 +18,7 @@
   Content-Type: application/rss+xml; charset=utf-8
 /*.xml
   X-Robots-Tag: noindex
-https://spiny.pages.dev/*
+https://spiny-avs.pages.dev/*
   X-Robots-Tag: noindex
-https://:version.spiny.pages.dev/*
+https://:version.spiny-avs.pages.dev/*
   X-Robots-Tag: noindex
