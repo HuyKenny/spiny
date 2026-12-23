@@ -24,6 +24,12 @@ let bad = 0; const T = (n, ok, x = '') => { if (!ok) bad++; console.log(ok ? 'ok
 	t = await fresh('/eurojackpot-overenie-tipu/'); T('ticket check', await t.evaluate(() => { const z = JSON.parse(document.querySelector('.sp-overenie').dataset.ziebr)[0].tahy[0], f = (s, l) => document.querySelectorAll(s + ' input').forEach((i, n) => { i.value = l[n]; }); f('.je-hlavne', z.cisla); f('.je-dod', z.dod); document.querySelector('.sp-overenie form').requestSubmit(); return document.querySelector('.sp-overenie__zoznam li')?.className === 'je-trafa'; }));
 	t = await fresh('/loto/'); T('analytics starts after load', await t.evaluate(() => new Promise((ok) => setTimeout(() => ok(!!document.querySelector('script[src*="gtag/js"]') && dataLayer.length > 2), 1800))));
 	T('subset fonts used', await t.evaluate(() => document.fonts.ready.then(() => performance.getEntriesByType('resource').filter((r) => /woff2/.test(r.name)).every((r) => /-sk/.test(r.name)))));
+	{ // links Chrome may prerender: the site's own pages, never an affiliate redirect
+		const c = await t.createCDPSession(), pre = new Set(), aff = Object.keys(require('../src/data/affiliate.json'));
+		c.on('Preload.preloadingAttemptSourcesUpdated', (x) => x.preloadingAttemptSources.forEach((s) => s.key.action === 'Prerender' && pre.add(new URL(s.key.url).pathname.replace(/\/$/, '').slice(1))));
+		await c.send('Preload.enable'); await new Promise((r) => setTimeout(r, 1200));
+		T('prerender: own pages only', pre.has('free-spiny-dnes') && !aff.some((k) => pre.has(k)), [...pre].slice(0, 5).join());
+	}
 	t = await fresh('/vsetko-alebo-nic/'); T('ticket check shows the win', await t.evaluate(() => { const b = document.querySelector('.sp-overenie'), c = JSON.parse(b.dataset.ziebr)[0].tahy[0].cisla, m = [...Array(22)].map((_, i) => i + 1).filter((n) => !c.includes(n)), v = [...c.slice(0, 3), ...m].slice(0, 11); b.querySelectorAll('input').forEach((i, n) => { i.value = v[n]; }); b.querySelector('form').requestSubmit(); return /zhoda 3 z 11 čísel\. 5\. trieda, výhra 3 €/.test(b.querySelector('.sp-overenie__zoznam li')?.textContent); }));
 	t = await fresh('/free-spiny-dnes/', 1440); T('no horizontal overflow (desktop)', await t.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); t = await fresh('/keno-10/'); T('no horizontal overflow (mobile)', await t.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 	T('expired offers are hidden', await t.evaluate(() => [...document.querySelectorAll('[data-do]')].every((x) => x.dataset.do * 1000 >= Date.now())));
