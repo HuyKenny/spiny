@@ -266,7 +266,7 @@
 .sp-lothub__gule small { display: block; font-size: .72rem; color: var(--seda); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin-bottom: 4px; }
 .sp-lothub__gule span { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .sp-lothub__gule i { font-style: normal; font-weight: 800; color: var(--seda); margin: 0 2px; }
-.sp-lothub .sp-gula--mala { margin: 0; }
+.sp-lothub .sp-gula--mala, .sp-lotka .sp-gula--mala { margin: 0; justify-content: center; }
 .sp-lothub__joker { margin: 0; font-size: .85rem; color: var(--seda); }
 .sp-lothub__joker b { font-family: var(--font-h); color: var(--ink); letter-spacing: .12em; font-size: 1rem; }
 .sp-lothub__viac { margin-top: auto; display: inline-flex; gap: 6px; align-items: center; font-weight: 700; font-size: .9rem; }
@@ -346,7 +346,8 @@
 
 /* ===== Overenie tipu ===== */
 .sp-overenie { background: var(--biela); border: 2px solid var(--ink); border-radius: var(--r); box-shadow: var(--tien); padding: 22px 20px; margin: 24px 0; }
-.sp-overenie h2 { margin: 0 0 8px; }
+.sp-overenie h2 { margin: 0 0 8px; color: var(--ink); }
+.sp-lot .sp-overenie { color: var(--ink); max-width: 860px; margin: 36px 0 0; box-shadow: 6px 6px 0 var(--citron); }
 .sp-overenie__uvod { margin: 0 0 16px; color: var(--ink-2); font-size: .95rem; }
 .sp-overenie__skupina { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 .sp-overenie__skupina legend { font-weight: 700; padding: 0; margin-bottom: 8px; width: 100%; }

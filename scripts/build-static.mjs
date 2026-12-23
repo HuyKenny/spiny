@@ -24,4 +24,4 @@ mkdirSync(new URL(CSV, R), { recursive: true });
 for (const f of readdirSync(new URL('data/historia/', R))) Object.assign(games[f.slice(0, -10)] ??= {}, JSON.parse(rd('data/historia/' + f)));
 const cell = (v) => { v = String(v ?? ''); return /[",\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v; };
 for (const [g, d] of Object.entries(games)) wr(`${CSV}${g}.csv`, 'datum,tah,cisla,doplnkove,joker,jackpot,najvyssia_vyhra\n' + Object.keys(d).sort().reverse().flatMap((day) => d[day].tahy.map((t) =>
-	[day, t.nazov, t.cisla.join(' '), t.doplnkove.join(' '), d[day].joker, d[day].jackpot, d[day].top].map(cell).join(',') + '\n')).join(''));
+	[day, t.nazov, t.cisla.join(' '), t.doplnkove.join(' '), d[day].joker, d[day].jackpot, g === 'keno-10' ? '' : d[day].top].map(cell).join(',') + '\n')).join(''));

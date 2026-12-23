@@ -93,7 +93,10 @@
   "slovmatic-free-spiny": "Slovmatic bonus",
   "monacobet-free-spiny": "Monacobet bonus",
   "cardwin-casino": "Cardwin casino bonus",
-  "admiral-casino": "Admiral casino bonus"
+  "admiral-casino": "Admiral casino bonus",
+  "vsetko-alebo-nic-overenie-tipu": "Všetko alebo nič overenie tipu",
+  "extra-vyplata-overenie-tipu": "Extra výplata overenie tipu",
+  "loto-5-z-35-overenie-tipu": "Loto 5 z 35 overenie tipu"
  },
  "clusters": [
   [
@@ -158,6 +161,9 @@
    "eurojackpot-overenie-tipu",
    "euromiliony-overenie-tipu",
    "keno-10-overenie-tipu",
+   "loto-5-z-35-overenie-tipu",
+   "vsetko-alebo-nic-overenie-tipu",
+   "extra-vyplata-overenie-tipu",
    "vysledky-loterii",
    "loterie"
   ],
@@ -360,6 +366,22 @@
    "bonusy",
    "promo-kody",
    "free-spiny-dnes"
+  ],
+  [
+   "vsetko-alebo-nic-vysledky-archiv",
+   "vsetko-alebo-nic-overenie-tipu",
+   "vsetko-alebo-nic"
+  ],
+  [
+   "extra-vyplata-vysledky-archiv",
+   "extra-vyplata-overenie-tipu",
+   "extra-vyplata"
+  ],
+  [
+   "loto-5-z-35-vysledky-archiv",
+   "loto-5-z-35-overenie-tipu",
+   "najcastejsie-tiahnute-cisla-loto-5-z-35",
+   "loto-5-z-35"
   ]
  ]
 }

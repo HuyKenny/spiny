@@ -1,7 +1,7 @@
 // TIPOS lottery results: blocks on game pages, per-draw pages, "yesterday" pages, archive, widget, open data, ticket check.
 import raw from '../../data/loterie.json';
 import statRaw from '../../data/loterie-stat.json';
-import { cut, esc, lotDm, lotDmy, lotWords, TODAY, url } from './wp';
+import { cut, esc, lotDmy, lotWords, NOW, TODAY, url } from './wp';
 import { platne } from './akcie';
 import { ikona, mriezka, zive } from './render';
 
@@ -30,9 +30,26 @@ const okno = (hra: string) => (hra === 'keno-10' || hra === 'vsetko-alebo-nic' ?
 export const dniOkna = (hra: string) => archiv(hra).slice(0, okno(hra));
 const vOkne = (hra: string, d: string) => dniOkna(hra).some((z) => z.datum === d);
 export const denPath = (hra: string, d: string) => `/${hra}-vysledky/${d.split('-').reverse().join('-')}/`;
-export const vceraPath = (hra: string) => `/${hra}-vysledky-vcera/`;
 const archivPath = (hra: string) => `/${hra}-vysledky-archiv/`;
-const overPath = (hra: string) => (['loto', 'eurojackpot', 'euromiliony', 'keno-10'].includes(hra) ? `/${hra}-overenie-tipu/` : '/overenie-tipu/');
+export const overPath = (hra: string) => `/${hra}-overenie-tipu/`;
+
+// Regular draw days (1 = Monday) and time; TIPOS may move a single draw, so the page says "spravidla".
+const DNI: Record<string, number[]> = { loto: [3, 5, 7], 'loto-5-z-35': [3, 5, 7], eurojackpot: [2, 5], euromiliony: [2, 6], 'extra-vyplata': [1, 4] };
+const den = (ymd: string, o: number) => new Date(Date.parse(ymd + 'T12:00:00Z') + o * 864e5).toISOString().slice(0, 10);
+function dalsie(hra: string) {
+	let d = den(posledne(hra).datum, 1);
+	if (d < TODAY.ymd) d = TODAY.ymd;
+	while (DNI[hra] && !DNI[hra].includes(new Date(d + 'T12:00:00Z').getUTCDay() || 7)) d = den(d, 1);
+	return `${lotWords(d)} ${hra === 'eurojackpot' ? 'po 20:00' : 'o 18:00'}`;
+}
+/** Pages whose content changes with every draw: real date of change for sitemap, og: and JSON-LD. */
+export function zmenene(slug: string, modified: string) {
+	const hra = slug.replace(/-(overenie-tipu|vysledky-archiv)$/, ''), all = ['vysledky-loterii', 'overenie-tipu', 'joker'].includes(slug);
+	const d = all ? KLUCE.map((k) => posledne(k)?.datum ?? '').sort().at(-1) : HRY[hra] ? posledne(hra)?.datum : ['', 'free-spiny-dnes', 'home'].includes(slug) ? TODAY.ymd : '';
+	if (!d) return modified;
+	const t = Math.min(Date.parse(d + (d === TODAY.ymd && !all && !HRY[hra] ? 'T00:05:00+01:00' : 'T17:00:00Z')), NOW * 1000);
+	return t > Date.parse(modified) ? new Date(t).toISOString().slice(0, 19) + '+00:00' : modified;
+}
 
 /** Brand suffix only when the title still fits in ~60 characters. */
 const znacka = (t: string) => ([...t].length <= 49 ? t + ' | Spiny.sk' : t);
@@ -50,15 +67,17 @@ function karta(z: Zreb, dopl = '') {
 }
 const HLAV: Record<string, string[]> = {
 	loto: ['Trieda', 'Uhádnuté', '1. ťah: výhra', '1. ťah: počet', '2. ťah: výhra', '2. ťah: počet'],
-	'keno-10': ['Uhádnuté', 'Počet vkladov', 'Výhra', 'Počet výhier'],
+	'keno-10': ['Tipovaných čísel', 'Počet vkladov', 'Výhry spolu', 'Počet výhier'],
 };
 const table = (head: string[], rows: string[][], cls = '') =>
 	`<div class="sp-lot__archiv${cls}"><table><thead><tr>${head.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+/** For Keno 10 the TIPOS field "TopWin" is the sum of all wins of one row, not a single win. */
+const topOf = (hra: string, z: Zreb) => (hra === 'keno-10' ? '' : z.top);
 function vyhry(hra: string, z: Zreb) {
-	const info = (z.jackpot ? `<li><span>Jackpot</span><b>${esc(z.jackpot)}</b></li>` : '') + (z.top ? `<li><span>Najvyššia výhra v žrebovaní</span><b>${esc(z.top)}</b></li>` : '');
+	const info = (z.jackpot ? `<li><span>Jackpot</span><b>${esc(z.jackpot)}</b></li>` : '') + (topOf(hra, z) ? `<li><span>Najvyššia výhra v žrebovaní</span><b>${esc(z.top)}</b></li>` : '');
 	const head = HLAV[hra] ?? ['Trieda', 'Uhádnuté', 'Výhra', 'Počet výhier'];
 	return (info ? `<ul class="sp-lot__info">${info}</ul>` : '')
-		+ (z.tab?.length ? '<h3 class="sp-lot__nadpis">Výhry v tomto žrebovaní</h3>' + table(head, z.tab.map((r) => head.map((_, i) => esc(r[i] ?? ''))), ' sp-lot__vyhry') : '');
+		+ (z.tab?.length ? `<h3 class="sp-lot__nadpis">${hra === 'keno-10' ? 'Výhry podľa počtu tipovaných čísel' : 'Výhry v tomto žrebovaní'}</h3>` + table(head, z.tab.map((r) => head.map((_, i) => esc(r[i] ?? ''))), ' sp-lot__vyhry') : '');
 }
 function statistika(hra: string) {
 	const st = stats[hra], a = archiv(hra);
@@ -76,16 +95,28 @@ function statistika(hra: string) {
 	return `<p class="sp-lot__stat">Najčastejšie čísla v posledných ${a.length} žrebovaniach: ${cast([...f].sort((x, y) => y[1] - x[1]), '×')}</p>`;
 }
 
-/** Results block on a game page. */
+/** One sentence with the last draw, for the hero text. */
+export function posledneVeta(hra: string) {
+	const z = posledne(hra);
+	return `<strong>${esc(HRY[hra].nazov)} výsledky, ${esc(lotWords(z.datum))}:</strong> ${plne(z)}${Object.entries(z.extra ?? {}).map(([k, v]) => `, ${esc(k)} ${esc(v)}`).join('')}${z.joker ? `, Joker ${z.joker}` : ''}.`;
+}
+function vcera(hra: string) {
+	const n = esc(HRY[hra].nazov), z = archiv(hra).find((x) => x.datum < TODAY.ymd);
+	if (!z) return '';
+	const je = z.datum === den(TODAY.ymd, -1);
+	return `<h3 class="sp-lot__nadpis" id="vcera">${n} výsledky včera</h3><p>${je ? `Včera, ${esc(lotWords(z.datum))}, padli čísla` : `Včera sa ${n} nežrebovalo. Posledné žrebovanie pred dneškom bolo ${esc(lotWords(z.datum))} a padli v ňom čísla`} <strong>${plne(z)}</strong>${z.joker ? ` a Joker <strong>${z.joker}</strong>` : ''}. <a href="${url(denPath(hra, z.datum))}">Tabuľka výhier z ${lotDmy(z.datum)} →</a></p>`;
+}
+/** Results block on a game page: last draw, next draw, wins, ticket check, yesterday, older draws, statistics. */
 export function loteriaHtml(hra: string) {
 	const p = posledne(hra);
 	if (!p) return '';
 	const a = archiv(hra), prev = a.slice(1, 16);
 	return `<section class="sp-lot" id="vysledky"><div class="sp-lot__hlava"><span class="sp-pulz" aria-hidden="true"></span><h2>${esc(HRY[hra].nazov)} výsledky: ${esc(lotWords(p.datum))}</h2></div>`
-		+ `<p class="sp-lot__viac"><a href="${url(denPath(hra, p.datum))}">Podrobnosti žrebovania ${lotDmy(p.datum)} →</a> &nbsp;·&nbsp; <a href="${url(vceraPath(hra))}">Výsledky včera →</a></p>`
-		+ `<div class="sp-lot__karta">${karta(p, HRY[hra].dopl)}<p class="sp-lot__zdroj">Čísla preberáme z oficiálnych výsledkov TIPOS hneď po žrebovaní. Pred výplatou si tiket over priamo v TIPOS.</p></div>${vyhry(hra, p)}`
+		+ `<p class="sp-lot__viac"><a href="#ov-${hra}">Overiť tip ↓</a> &nbsp;·&nbsp; <a href="#vcera">Výsledky včera ↓</a> &nbsp;·&nbsp; <a href="${url(archivPath(hra))}">Archív →</a></p>`
+		+ `<div class="sp-lot__karta">${karta(p, HRY[hra].dopl)}<p class="sp-lot__zdroj">Ďalšie žrebovanie: <b>${esc(dalsie(hra))}</b> (spravidla). Čísla preberáme z oficiálnych výsledkov TIPOS pár minút po ich zverejnení. Pred výplatou si tiket over priamo v TIPOS.</p></div>${vyhry(hra, p)}`
+		+ overenieHtml(hra) + vcera(hra)
 		+ (prev.length ? '<h3 class="sp-lot__nadpis">Predchádzajúce žrebovania</h3>' + table(['Dátum', 'Vyžrebované čísla', ...(p.joker ? ['Joker'] : [])], prev.map((z) => [denLink(hra, z), riadok(z), ...(p.joker ? [esc(z.joker)] : [])]))
-			+ `<p class="sp-lot__viac"><a href="${url(archivPath(hra))}">Celý archív: ${a.length} žrebovaní →</a></p>` : '')
+			+ `<p class="sp-lot__viac"><a href="${url(archivPath(hra))}">${esc(HRY[hra].nazov)} výsledky archív: všetky žrebovania →</a></p>` : '')
 		+ statistika(hra) + '</section>';
 }
 /** Title and description of a game page carry the last draw. */
@@ -94,9 +125,10 @@ export function loteriaMeta(hra: string) {
 	if (!p) return null;
 	const n = HRY[hra].nazov, c = p.tahy[0].cisla;
 	const eur = p.jackpot && ['eurojackpot', 'loto', 'euromiliony'].includes(hra) ? parseFloat(p.jackpot.replace(/[^\d,]/g, '').replace(',', '.')) : 0;
-	let t = `${n} výsledky dnes – ${lotDmy(p.datum)}` + (eur >= 1e6 ? `, jackpot ${(Math.round(eur / 1e5) / 10).toFixed(1).replace('.', ',').replace(/,0$/, '')} mil. €` : '');
-	if ([...t].length <= 53) t += ' | Spiny.sk';
-	return { t, d: cut(`${n} výsledky žrebovania ${lotWords(p.datum, false)}: ${c.slice(0, 8).join(', ')}${c.length > 8 ? '…' : ''}${p.joker ? ', Joker ' + p.joker : ''}.${p.jackpot ? ` Jackpot ${jack(p.jackpot)}.` : ''} Archív a štatistika čísel.`) };
+	let t = `${n}${p.joker ? '' : ' TIPOS'} výsledky dnes – ${lotDmy(p.datum)}` + (eur >= 1e6 ? `, jackpot ${(Math.round(eur / 1e5) / 10).toFixed(1).replace('.', ',').replace(/,0$/, '')} mil. €` : '');
+	if (p.joker && !t.includes('jackpot')) t += ' + Joker';
+	if ([...t].length <= 49) t += ' | Spiny.sk';
+	return { t, d: cut(`${n} výsledky žrebovania ${lotWords(p.datum, false)}: ${c.slice(0, 8).join(', ')}${c.length > 8 ? '…' : ''}${p.joker ? ', Joker ' + p.joker + '.' : c.length > 8 ? '' : '.'}${p.jackpot ? ` Jackpot ${jack(p.jackpot)}.` : ''} Overenie tipu, výsledky včera a archív.`) };
 }
 
 /** Hub /vysledky-loterii/: last draw of every game, newest first. */
@@ -108,7 +140,7 @@ export function hubHtml() {
 			+ p.tahy.map((t) => `<div class="sp-lothub__gule">${p.tahy.length > 1 ? `<small>${esc(t.nazov)}</small>` : ''}<span>${gule(t.cisla.slice(0, 20), 'sp-gula--mala')}${t.doplnkove.length ? '<i>+</i>' + gule(t.doplnkove, 'sp-gula--mala sp-gula--dopl') : ''}</span></div>`).join('')
 			+ (p.joker ? `<p class="sp-lothub__joker">Joker <b>${[...p.joker].join(' ')}</b></p>` : '')
 			+ `<a class="sp-lothub__viac" href="${url(`/${hra}/`)}">Archív a štatistika ${ikona('sipka')}</a></article>`;
-	}).join('') + `</div><p class="sp-lot__viac">Výsledky včera: ${KLUCE.filter(posledne).map((k) => `<a href="${url(vceraPath(k))}">${esc(HRY[k].nazov)} včera</a>`).join(' &nbsp;·&nbsp; ')}</p>`
+	}).join('') + `</div><p class="sp-lot__viac">Overenie tipu: ${KLUCE.filter(posledne).map((k) => `<a href="${url(overPath(k))}">${esc(HRY[k].nazov)}</a>`).join(' &nbsp;·&nbsp; ')}</p>`
 		+ `<p class="sp-lot__viac">Pre webmasterov: <a href="${url('/vysledky-loterii/widget/')}">widget s výsledkami na vloženie</a> a <a href="${url('/vysledky-loterii/data/')}">história žrebovaní ako CSV</a>.</p>`;
 }
 export function hubMeta() {
@@ -132,8 +164,8 @@ export function archivHtml(hra: string) {
 	const a = archiv(hra);
 	if (!a.length) return '';
 	const j = a.some((z) => z.joker), jp = a.some((z) => z.jackpot);
-	return table(['Dátum', 'Vyžrebované čísla', ...(j ? ['Joker'] : []), ...(jp ? ['Jackpot'] : []), 'Najvyššia výhra'],
-		a.map((z) => [esc(lotWords(z.datum, false)), riadok(z), ...(j ? [esc(z.joker)] : []), ...(jp ? [esc(z.jackpot)] : []), esc(z.top)]), ' sp-lot__archiv--plny')
+	return table(['Dátum', 'Vyžrebované čísla', ...(j ? ['Joker'] : []), ...(jp ? ['Jackpot'] : []), ...(hra === 'keno-10' ? [] : ['Najvyššia výhra'])],
+		a.map((z) => [esc(lotWords(z.datum, false)), riadok(z), ...(j ? [esc(z.joker)] : []), ...(jp ? [esc(z.jackpot)] : []), ...(hra === 'keno-10' ? [] : [esc(z.top)])]), ' sp-lot__archiv--plny')
 		+ `<p class="sp-lot__pozn">Archív obsahuje ${a.length} posledných žrebovaní, najnovšie hore. Údaje preberáme z oficiálnych výsledkov TIPOS.</p>` + rokyHtml(hra, a);
 }
 
@@ -156,32 +188,12 @@ export function denPage(hra: string, i: number): Virtual {
 		+ viac(`<a href="${url('/free-spiny-dnes/')}">Hráš aj v casíne? Dnešné free spiny a bonusy →</a>`)
 		+ `<section class="sp-lot" id="vysledky"><div class="sp-lot__karta">${karta(z)}</div>${vyhry(hra, z)}</section>`
 		+ (nav.length ? viac(nav.join(' &nbsp;·&nbsp; ')) : '')
-		+ '<h2>Čo ďalej s týmto žrebovaním</h2><ul>' + li(`/${hra}/`, `Aktuálne ${n} výsledky a štatistika čísel`) + li(vceraPath(hra), `${n} výsledky včera`) + li(archivPath(hra), `Celý archív žrebovaní ${n}`) + li(overPath(hra), 'Overenie tipu: zistí, či tvoj tiket vyhral') + li('/vysledky-loterii/', 'Výsledky všetkých lotérií TIPOS') + '</ul>'
+		+ '<h2>Čo ďalej s týmto žrebovaním</h2><ul>' + li(`/${hra}/`, `Aktuálne ${n} výsledky a štatistika čísel`) + li(archivPath(hra), `Celý archív žrebovaní ${n}`) + li(overPath(hra), 'Overenie tipu: zistí, či tvoj tiket vyhral') + li('/vysledky-loterii/', 'Výsledky všetkých lotérií TIPOS') + '</ul>'
 		+ faq([[`Aké čísla padli v ${n} ${lotDmy(z.datum)}?`, `${plne(z)}${z.joker ? '. Joker: ' + z.joker : ''}.`],
 			['Dokedy môžem uplatniť výhru?', `Lehota na uplatnenie výhry je 60 dní. Podrobnosti nájdeš v našom texte <a href="${url('/ako-skontrolovat-tiket-tipos-a-kedy-ho-vyplatit/')}">ako skontrolovať tiket TIPOS a kedy ho vyplatiť</a>.`],
 			['Odkiaľ sú čísla?', 'Z oficiálnych výsledkov TIPOS, ktoré preberáme po každom žrebovaní. Rozhodujú vždy údaje TIPOS.']]);
 	return { path, t: znacka(`${N} výsledky ${lotDmy(z.datum)}: čísla a výhry`), d: cut(d), lastmod: z.datum, crumbs: crumbs(hra, `${N} ${lotDmy(z.datum)}`, path),
 		html: obal('Výsledky lotérie TIPOS', `${n} výsledky <span>${esc(lotWords(z.datum, false))}</span>`, body, zive('Kým čakáš na ďalšie žrebovanie: free spiny platné dnes', mriezka(platne(), { filtre: false, limit: 3, miesto: 'loteria-den-' + hra }), { mini: true, viac: 'text' })) };
-}
-
-/** /<hra>-vysledky-vcera/: yesterday's draw, or the last one before today. */
-export function vceraPage(hra: string): Virtual | null {
-	const pred = archiv(hra).filter((z) => z.datum < TODAY.ymd), z = pred[0];
-	if (!z) return null;
-	const N = HRY[hra].nazov, n = esc(N), c = z.tahy[0].cisla, dop = z.tahy[0].doplnkove, path = vceraPath(hra);
-	const je = z.datum === new Date((TODAY.day - 1) * 864e5).toISOString().slice(0, 10);
-	const t = znacka(`${N} výsledky včera: ${je ? 'čísla zo ' : 'posledné žrebovanie '}${lotDm(z.datum)}`);
-	const d = `${je ? 'Včerajšie ' : 'Posledné '}${N} výsledky (${lotWords(z.datum, false)}): ${c.slice(0, 8).join(', ')}${c.length > 8 ? '…' : ''}${dop.length ? ' + ' + dop.join(', ') : ''}${z.joker ? ', Joker ' + z.joker : ''}. Tabuľka výhier a predchádzajúce žrebovania.`;
-	const body = '<p>' + (je ? `Včera, ${esc(lotWords(z.datum))}, sa žrebovalo <strong>${n}</strong>. Padli čísla <strong>` : `${n} sa včera nežrebovalo. Posledné žrebovanie pred dneškom bolo ${esc(lotWords(z.datum))} a padli v ňom čísla <strong>`)
-		+ `${plne(z)}</strong>${z.joker ? ` a Joker <strong>${z.joker}</strong>` : ''}.${z.jackpot ? ` Jackpot: ${esc(jack(z.jackpot))}.` : ''}</p>`
-		+ `<section class="sp-lot" id="vysledky"><div class="sp-lot__karta">${karta(z)}</div>${vyhry(hra, z)}</section>`
-		+ (pred.length > 1 ? '<h2>Žrebovania pred tým</h2>' + table(['Dátum', 'Vyžrebované čísla'], pred.slice(1, 5).map((p) => [denLink(hra, p), riadok(p)])) : '')
-		+ '<h2>Ďalšie odkazy</h2><ul>' + li(`/${hra}/`, `${n} výsledky dnes a štatistika čísel`) + (vOkne(hra, z.datum) ? li(denPath(hra, z.datum), `Podrobnosti žrebovania ${lotDmy(z.datum)}`) : '') + li(archivPath(hra), `Celý archív ${n}`) + li(overPath(hra), 'Overenie tipu') + li('/kedy-sa-zrebuje-loterie-tipos/', 'Kedy sa žrebuje: kalendár lotérií TIPOS') + '</ul>'
-		+ faq([[`Aké čísla padli v ${n} včera?`, `${je ? '' : `Včera sa žrebovanie nekonalo, posledné bolo ${lotDmy(z.datum)}: `}${plne(z)}.`],
-			['Kde nájdem výsledky z iných dní?', `V <a href="${url(archivPath(hra))}">archíve žrebovaní ${n}</a>.`],
-			['Odkiaľ sú čísla?', 'Z oficiálnych výsledkov TIPOS. Pred výplatou si tiket vždy over priamo v TIPOS.']]);
-	return { path, t, d: cut(d), lastmod: TODAY.ymd, crumbs: crumbs(hra, `${N} výsledky včera`, path),
-		html: obal('Výsledky lotérie TIPOS', `${n} výsledky <span>včera</span>`, body, zive('Free spiny platné dnes', mriezka(platne(), { filtre: false, limit: 3, miesto: 'loteria-vcera-' + hra }), { mini: true, viac: 'text' })) };
 }
 
 /** /embed/<hra>/: iframe widget (noindex) with a link back. */
@@ -214,10 +226,10 @@ export const dataPage = (): Virtual => {
 		html: obal('Otvorené dáta', 'Výsledky lotérií TIPOS <span>ako CSV</span>',
 			'<p>História žrebovaní číselných lotérií TIPOS od januára 2022 vo formáte CSV: dátum, vyžrebované čísla, doplnkové čísla, Joker, jackpot a najvyššia výhra. Údaje vychádzajú z oficiálnych výsledkov TIPOS, aktualizujeme ich raz týždenne. Pri použití v článku, práci alebo na webe uveď zdroj a odkaz na túto stránku.</p>'
 			+ table(['Hra', 'Súbor', 'Výsledky'], KLUCE.map((k) => [esc(HRY[k].nazov), `<a href="${url(csvPath(k))}" download>${k}.csv</a>`, `<a href="${url(`/${k}/`)}">aktuálne výsledky</a>`]))
-			+ '<h2>Čo je v súbore</h2><ul><li><strong>datum</strong>: dátum žrebovania (RRRR-MM-DD)</li><li><strong>tah</strong>: názov ťahu (pri hrách s viac ťahmi)</li><li><strong>cisla</strong>: vyžrebované čísla oddelené medzerou</li><li><strong>doplnkove</strong>: doplnkové čísla (napr. euro čísla pri Eurojackpote)</li><li><strong>joker</strong>: číslo Jokera</li><li><strong>jackpot</strong> a <strong>najvyssia_vyhra</strong>: podľa TIPOS, v eurách</li></ul>'
+			+ '<h2>Čo je v súbore</h2><ul><li><strong>datum</strong>: dátum žrebovania (RRRR-MM-DD)</li><li><strong>tah</strong>: názov ťahu (pri hrách s viac ťahmi)</li><li><strong>cisla</strong>: vyžrebované čísla oddelené medzerou</li><li><strong>doplnkove</strong>: doplnkové čísla (napr. euro čísla pri Eurojackpote)</li><li><strong>joker</strong>: číslo Jokera</li><li><strong>jackpot</strong> a <strong>najvyssia_vyhra</strong>: podľa TIPOS, v eurách (pri Keno 10 najvyššiu výhru TIPOS neuvádza)</li></ul>'
 			+ `<h2>Ako s dátami pracovať</h2><p>Príklady, čo sa z nich dá spočítať, nájdeš v našich článkoch o štatistike: <a href="${url('/najcastejsie-tiahnute-cisla-loto-5-z-35/')}">Loto 5 z 35</a>, <a href="${url('/najcastejsie-cisla-eurojackpot/')}">Eurojackpot</a> a <a href="${url('/statistika-loto-6-z-49-najcastejsie-cisla/')}">Loto 6 z 49</a>. Výsledky na vloženie do webu pomôže zobraziť <a href="${url('/vysledky-loterii/widget/')}">widget</a>. Pamätaj: žrebovania sú navzájom nezávislé, z histórie sa budúce čísla predpovedať nedajú.</p>`) };
 };
-export const virtualPages = (): Virtual[] => [widgetPage(), dataPage(), ...KLUCE.flatMap((h) => vceraPage(h) ?? []), ...KLUCE.flatMap((h) => dniOkna(h).map((_, i) => denPage(h, i)))];
+export const virtualPages = (): Virtual[] => [widgetPage(), dataPage(), ...KLUCE.flatMap((h) => dniOkna(h).map((_, i) => denPage(h, i)))];
 
 // Ticket check form; main.js compares the numbers with the data attributes.
 const OVER: Record<string, object & { nazov: string }> = {
@@ -225,8 +237,25 @@ const OVER: Record<string, object & { nazov: string }> = {
 	eurojackpot: { nazov: 'Eurojackpot', hlavne: 5, z: 50, dod: 2, dod_z: 12, dod_nazov: 'Euro čísla' }, euromiliony: { nazov: 'Euromilióny', hlavne: 7, z: 33, dod: 1, dod_z: 6, dod_nazov: 'Dodatkové číslo' },
 	'extra-vyplata': { nazov: 'Extra výplata', hlavne: 6, z: 27, dod: 1, dod_z: 7, dod_nazov: 'Dodatkové číslo' }, 'vsetko-alebo-nic': { nazov: 'Všetko alebo nič', hlavne: 11, z: 22, dod: 0 }, 'keno-10': { nazov: 'Keno 10', hlavne: 10, z: 80, dod: 0, min: 1 },
 };
-export const overenieHtml = (hra: string) => (OVER[hra] && posledne(hra)
-	? `<section class="sp-overenie" id="ov-${hra}" data-hra="${hra}" data-cfg="${esc(JSON.stringify(OVER[hra]))}" data-ziebr="${esc(JSON.stringify(archiv(hra).slice(0, 9).map((z) => ({ datum: z.datum, tahy: z.tahy.map((t) => ({ nazov: t.nazov, cisla: t.cisla, dod: t.doplnkove })) }))))}"><h2>Overenie tipu: ${esc(OVER[hra].nazov)}</h2><p class="sp-overenie__uvod">Zadaj čísla zo svojho tiketu a porovnáme ich s posledným žrebovaním a s archívom, ktorý na Spiny.sk vedieme. Overenie je orientačné; výhru a jej výšku potvrdzuje len TIPOS.</p><form class="sp-overenie__form" novalidate><div class="sp-overenie__polia"></div><button type="submit" class="sp-btn">Skontrolovať tip</button></form><div class="sp-overenie__vysl" aria-live="polite"></div></section>` : '');
+// Keno 10 multipliers without Keno Plus (TIPOS game plan, art. 30): [tipped numbers][matches]
+const KENO: Record<number, Record<number, number>> = {
+	10: { 10: 200000, 9: 10000, 8: 500, 7: 20, 6: 10, 5: 3, 0: 1 }, 9: { 9: 50000, 8: 2000, 7: 200, 6: 20, 5: 3, 0: 1 }, 8: { 8: 20000, 7: 400, 6: 40, 5: 4, 4: 1, 0: 1 },
+	7: { 7: 4000, 6: 100, 5: 10, 4: 2, 0: 1 }, 6: { 6: 600, 5: 20, 4: 2, 3: 1, 0: 1 }, 5: { 5: 200, 4: 16, 3: 2 }, 4: { 4: 50, 3: 8 }, 3: { 3: 16, 2: 2 }, 2: { 2: 8 }, 1: { 1: 2 },
+};
+/** Wins per class for the check tool: { "4+1": ["5", "29,70 €"] }. */
+const triedy = (hra: string, z: Zreb, tah: number) => (hra === 'keno-10' ? undefined : Object.fromEntries((z.tab ?? []).map((r) => { const k = r[1].replace(/\s/g, ''); return [k.includes('+') ? k : k + '+0', [r[0], jack(r[2 + tah * 2])]]; })));
+export function overenieHtml(hra: string) {
+	if (!OVER[hra] || !posledne(hra)) return '';
+	const zr = archiv(hra).slice(0, 10).map((z) => ({ datum: z.datum, tahy: z.tahy.map((t, i) => ({ nazov: t.nazov, cisla: t.cisla, dod: t.doplnkove, v: triedy(hra, z, i) })) })), n = esc(OVER[hra].nazov);
+	return `<section class="sp-overenie" id="ov-${hra}" data-hra="${hra}" data-cfg="${esc(JSON.stringify({ ...OVER[hra], ...(hra === 'keno-10' ? { keno: KENO } : {}) }))}" data-ziebr="${esc(JSON.stringify(zr))}"><h2>${n} overenie tipu</h2><p class="sp-overenie__uvod">Zadaj čísla zo svojho tiketu. Porovnáme ich s posledným žrebovaním a deviatimi predošlými a ukážeme ${hra === 'keno-10' ? 'násobok vkladu' : 'triedu aj výhru'}. Overenie je orientačné, výhru potvrdzuje len TIPOS.</p><form class="sp-overenie__form" novalidate><div class="sp-overenie__polia"></div><button type="submit" class="sp-btn">Skontrolovať tip</button></form><div class="sp-overenie__vysl" aria-live="polite"></div></section>`;
+}
+/** /overenie-tipu/: last numbers of every game with a link to its check tool. */
+export const overenieHub = () => '<div class="sp-lothub">' + KLUCE.filter(posledne).map((hra) => {
+	const p = posledne(hra);
+	return `<article class="sp-lothub__hra"><header><h3><a href="${url(overPath(hra))}">${esc(HRY[hra].nazov)} overenie tipu</a></h3><time datetime="${p.datum}">${esc(lotWords(p.datum))}</time></header>`
+		+ p.tahy.map((t) => `<div class="sp-lothub__gule">${p.tahy.length > 1 ? `<small>${esc(t.nazov)}</small>` : ''}<span>${gule(t.cisla, 'sp-gula--mala')}${t.doplnkove.length ? '<i>+</i>' + gule(t.doplnkove, 'sp-gula--mala sp-gula--dopl') : ''}</span></div>`).join('')
+		+ `<a class="sp-lothub__viac" href="${url(overPath(hra))}">Zadať čísla z tiketu ${ikona('sipka')}</a></article>`;
+}).join('') + '</div>';
 
 /** Home page strip. */
 export const lotkyHtml = () => KLUCE.filter(posledne).map((k) => `<a class="sp-lotka" href="${url(`/${k}/`)}"><b>${esc(HRY[k].nazov)}</b><small>${esc(lotWords(posledne(k).datum, false))}</small><span>${gule(posledne(k).tahy[0].cisla.slice(0, 7), 'sp-gula--mala')}</span></a>`).join('');

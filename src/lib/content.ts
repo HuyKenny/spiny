@@ -5,7 +5,7 @@ import { dm, dmy, esc, json, strip, url } from './wp';
 import { partneri, partnerOfPage } from './partneri';
 import { buduce, platne, suhrn } from './akcie';
 import { mriezka, ostatneHtml, partneriHtml, rychlyStart, tyzdenHtml, zive } from './render';
-import { HRY, archivHtml, hubHtml, loteriaHtml, overenieHtml } from './loterie';
+import { HRY, archivHtml, hubHtml, loteriaHtml, overenieHtml, overenieHub, posledneVeta } from './loterie';
 import { hryMriezka, podlaTagu } from './hry';
 
 const S = clusters as { labels: Record<string, string>; clusters: string[][] };
@@ -26,6 +26,9 @@ const SC: Record<string, (a: At) => string> = {
 	spiny_vysledky_loterii: () => hubHtml(),
 	spiny_archiv: (a) => archivHtml(a.hra),
 	spiny_overenie: (a) => overenieHtml(a.hra),
+	spiny_overenie_hub: () => overenieHub(),
+	spiny_dnes_mini: (a) => zive('Kým čakáš na ďalšie žrebovanie: free spiny platné dnes', mriezka(platne(), { filtre: false, limit: 3, miesto: 'overenie-' + a.hra }), { viac: 'sipka' }),
+	spiny_posledne: (a) => posledneVeta(a.hra),
 	spiny_hry: (a) => { const h = podlaTagu(a.tag); return hryMriezka(a.limit ? h.slice(0, Number(a.limit)) : h, (a.filtre ?? '1') === '1'); },
 	spiny_blog: (a) => blogKarty(blog.slice(0, Number(a.limit) || 30)),
 	'aces-casinos-4': () => partneriHtml('casina'),
@@ -59,7 +62,7 @@ export function suvisiace(slug: string) {
 
 /** Live offers for a page: its partner's, or today's top. */
 export function blokStranky(slug: string) {
-	if (slug.endsWith('-archiv') || ['blog', 'kontakt', 'ochrana-osobnych-udajov', 'zodpovedne-hranie', 'vysledky-loterii'].includes(slug)) return '';
+	if (/-(archiv|overenie-tipu)$/.test(slug) || ['overenie-tipu', 'blog', 'kontakt', 'ochrana-osobnych-udajov', 'zodpovedne-hranie', 'vysledky-loterii'].includes(slug)) return '';
 	if (HRY[slug]) return loteriaHtml(slug) + zive('Kým čakáš na ďalšie žrebovanie: free spiny platné dnes', mriezka(platne(), { filtre: false, limit: 3, miesto: 'loteria-' + slug }), { mini: true, viac: 'sipka' });
 	const k = partnerOfPage(slug), miesto = 'stranka-' + slug;
 	if (!k) return zive(`Free spiny, ktoré platia dnes (${dm()})`, mriezka(platne(), { filtre: false, limit: 6, miesto }), { viac: 'sipka' });

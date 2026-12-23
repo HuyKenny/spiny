@@ -21,5 +21,12 @@
  "/index.php": "/",
  "/comments/feed": "/feed/",
  "/sitemap.xml": "/sitemap_index.xml",
- "/wp-sitemap.xml": "/sitemap_index.xml"
+ "/wp-sitemap.xml": "/sitemap_index.xml",
+ "/loto-vysledky-vcera": "/loto/",
+ "/loto-5-z-35-vysledky-vcera": "/loto-5-z-35/",
+ "/eurojackpot-vysledky-vcera": "/eurojackpot/",
+ "/euromiliony-vysledky-vcera": "/euromiliony/",
+ "/keno-10-vysledky-vcera": "/keno-10/",
+ "/extra-vyplata-vysledky-vcera": "/extra-vyplata/",
+ "/vsetko-alebo-nic-vysledky-vcera": "/vsetko-alebo-nic/"
 }

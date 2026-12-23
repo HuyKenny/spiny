@@ -5,7 +5,7 @@ const puppeteer = require('/home/kenny/ai/node_modules/puppeteer-core'), sharp =
 const [out, shard, ...only] = process.argv.slice(2), [k, n] = shard.split('/').map(Number), SNAP = '/home/kenny/ai/backups/spiny-wp-2026-12-23/html/';
 const slug = (d) => fs.readdirSync('src/data/' + d).map((f) => JSON.parse(fs.readFileSync(`src/data/${d}/${f}`)).path);
 const pages = slug('pages').sort(), posts = slug('posts').sort(), games = ['loto', 'eurojackpot', 'keno-10'];
-const all = only.length ? only : ['/', '/free-spiny-dnes/', '/blog/', '/vysledky-loterii/', '/vysledky-loterii/widget/', '/vysledky-loterii/data/', '/kontakt/', '/o-nas/', '/automaty-zdarma/', ...games.map((g) => `/${g}/`), ...games.map((g) => `/${g}-vysledky-vcera/`), ...slug('casino'), ...slug('hry').slice(0, 3), ...pages.filter((_, i) => i % 6 === 0), ...posts.filter((_, i) => i % 9 === 0)];
+const all = only.length ? only : ['/', '/free-spiny-dnes/', '/blog/', '/vysledky-loterii/', '/vysledky-loterii/widget/', '/vysledky-loterii/data/', '/kontakt/', '/o-nas/', '/automaty-zdarma/', ...games.map((g) => `/${g}/`), ...slug('casino'), ...slug('hry').slice(0, 3), ...pages.filter((_, i) => i % 6 === 0), ...posts.filter((_, i) => i % 9 === 0)];
 const todo = [...new Set(all)].filter((_, i) => i % n === k), W = (process.env.W || '390,1440').split(',').map(Number);
 const MIME = { '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const live = {}; // files not in dist/, still served by WordPress

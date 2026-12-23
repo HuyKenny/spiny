@@ -101,15 +101,18 @@
           var nad = document.createElement('strong'); nad.textContent = dat(z.datum) + (z.tahy.length > 1 ? ' – ' + t.nazov : '') + ': ';
           li.appendChild(nad);
           var dh = '';
-          if (cfg.dod_hl) { var zv = h.v.filter(function (x) { return t.cisla.indexOf(x) < 0; }); dh = (m === h.v.length - 1 && zv.length === 1 && t.dod.indexOf(zv[0]) > -1) ? ', zvyšné číslo je dodatkové' : ''; }
-          li.appendChild(document.createTextNode('zhoda ' + m + ' z ' + h.v.length + ' čísel' + dh + (cfg.dod ? ', ' + cfg.dod_nazov.toLowerCase() + ': ' + md + ' z ' + cfg.dod : '') + '.'));
-          if (m === h.v.length && md === (cfg.dod || 0) && h.v.length === cfg.hlavne) li.className = 'je-trafa';
+          if (cfg.dod_hl && zhody(h.v, t.dod)) { md = 1; dh = ' + dodatkové číslo'; }
+          // class of the win: "4+1", or without the extra number when that class does not exist
+          var w = t.v && (t.v[m + '+' + md] || t.v[m + '+0']), nas = cfg.keno && (cfg.keno[h.v.length] || {})[m], ma = t.v && Object.keys(t.v).length;
+          var vyh = nas ? ' Násobok vkladu ' + nas.toLocaleString('sk-SK') + '× (bez Keno Plus).' : cfg.keno || (ma && !w) ? ' Bez výhry.' : w ? ' ' + w[0] + '. trieda, ' + (/^0(,00)? €$/.test(w[1]) ? 'výšku výhry over v TIPOS.' : 'výhra ' + w[1] + '.') : '';
+          li.appendChild(document.createTextNode('zhoda ' + m + ' z ' + h.v.length + ' čísel' + dh + (cfg.dod ? ', ' + cfg.dod_nazov.toLowerCase() + ': ' + md + ' z ' + cfg.dod : '') + '.' + vyh));
+          if (nas || w) li.className = 'je-trafa';
           ul.appendChild(li);
         });
       });
       vysl.appendChild(ul);
       var p = document.createElement('p'); p.className = 'sp-overenie__pozn';
-      p.textContent = 'Triedu a výšku výhry nájdeš v tabuľke výherných tried na tejto stránke. Záväzné je overenie priamo u TIPOS.';
+      p.textContent = (cfg.keno ? 'Násobok platí na vklad za jedno pole.' : 'Výhra platí pre jedno pole, podľa tabuľky výhier TIPOS k danému žrebovaniu.') + ' Joker sa overuje zvlášť. Záväzné je overenie priamo u TIPOS.';
       vysl.appendChild(p);
       if (typeof window.gtag === 'function') window.gtag('event', 'overenie_tipu', {hra: box.getAttribute('data-hra')});
     });

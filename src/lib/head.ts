@@ -1,7 +1,7 @@
 // SEO head: same tags and JSON-LD graph the site had with Rank Math.
 import type { Doc } from './data';
 import type { Virtual } from './loterie';
-import { HRY, hubMeta, loteriaMeta } from './loterie';
+import { HRY, hubMeta, loteriaMeta, zmenene } from './loterie';
 import { suhrn, vsetko } from './akcie';
 import { dateWords, dmy, esc, json, strip, url } from './wp';
 
@@ -30,7 +30,8 @@ function tags(path: string, m: Meta, o: { type?: string; noindex?: boolean; befo
 		...(o.noindex ? [] : [`<link rel="canonical" href="${url(path)}">`]), ...props.map(([k, v]) => `<meta property="${k}" content="${esc(v)}">`), ...names.map(([k, v]) => `<meta name="${k}" content="${esc(v)}">`)].join('\n');
 }
 
-export function docHead(doc: Doc) {
+export function docHead(d: Doc) {
+	const doc = { ...d, modified: zmenene(d.path === '/' ? '' : d.slug, d.modified) };
 	const m = meta(doc), post = doc.type === 'post', home = doc.path === '/', changed = doc.modified !== doc.date;
 	const upd: [string, string][] = changed ? [['og:updated_time', doc.modified]] : [];
 	const art = doc.type === 'page' || post;
