@@ -2,15 +2,14 @@
 import type { Doc } from './data';
 import type { Virtual } from './loterie';
 import { HRY, hubMeta, loteriaMeta } from './loterie';
-import { suhrn } from './akcie';
+import { suhrn, vsetko } from './akcie';
 import { dateWords, dmy, esc, json, strip, url } from './wp';
 
 export interface Meta { t: string; d: string }
 /** Pages with daily data carry the date, the number of offers or the last draw in title and description. */
 export function meta(doc: Doc): Meta {
-	const live = `Dnešné free spiny a bonusy zo slovenských licencovaných casín: ${suhrn.akcii} akcií od ${suhrn.partnerov} casín, aktualizované ${dmy()}. Podmienky a hodnota spinu prehľadne.`;
-	if (doc.path === '/') return { t: `Free spiny a casino bonusy dnes: ${suhrn.akcii} akcií | Spiny.sk`, d: live };
-	if (doc.slug === 'free-spiny-dnes') return { t: `Free spiny dnes ${dateWords()} (${suhrn.akcii} akcií) | Spiny.sk`, d: live };
+	if (doc.path === '/') return { t: `Casino bonusy dnes: ${suhrn.akcii} akcií a free spiny | Spiny.sk`, d: `Casino bonusy dnes (${dmy()}): ${suhrn.akcii} akcií v ${suhrn.partnerov} slovenských casínach s licenciou. Bonus za registráciu, bez vkladu aj za vklad, s podmienkami.` };
+	if (doc.slug === 'free-spiny-dnes') return { t: `Free spiny dnes ${dateWords()}: ${vsetko.akcii} akcií, ${vsetko.casin} casín`, d: `Free spiny dnes ${dmy()}: ${vsetko.akcii} akcií v ${vsetko.casin} slovenských casínach. Tipsport, Kajot, Fortuna, Niké, SYNOTtip, DOXXbet a ďalšie s podmienkou a hodnotou spinu.` };
 	if (doc.slug === 'vysledky-loterii') return hubMeta();
 	return (doc.type === 'page' && HRY[doc.slug] && loteriaMeta(doc.slug)) || { t: doc.seo_title, d: doc.description };
 }

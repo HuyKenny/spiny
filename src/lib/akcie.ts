@@ -31,6 +31,10 @@ export const suhrn = {
 };
 export const tyzden = state.tyzden as Record<string, { partner: string; akcia: string; bonus: string }[]>;
 export const ostatne = state.ostatne as unknown as (Akcia & { casino: string; strana: string })[];
+/** Offers of casinos we do not work with that are valid now. */
+export const ostatnePlatne = ostatne.filter((a) => !a.plati_do_ts || Number(a.plati_do_ts) > NOW);
+/** Everything on /free-spiny-dnes/: partners and other licensed casinos. */
+export const vsetko = { akcii: all.length + ostatnePlatne.length, casin: suhrn.partnerov + new Set(ostatnePlatne.map((a) => a.casino)).size };
 export const registracne = Object.fromEntries(Object.entries(partneri).map(([k, p]) => {
 	const r = (state.registracne as { partner: string; vstupny: string; spiny: string }[]).filter((x) => x.partner === k).at(-1);
 	return [k, r ? { vstupny: r.vstupny, spiny: r.spiny } : p.reg];

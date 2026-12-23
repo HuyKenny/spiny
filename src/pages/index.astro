@@ -20,7 +20,7 @@ const faqHtml = `<div class="sp-faq">${faq.map(([q, a]) => `<details><summary>${
   <div class="sp-obal sp-hero__in">
     <div class="sp-hero__text">
       <p class="sp-razitko" aria-label="Dnešný dátum"><span>{DAYS[TODAY.wd - 1]}</span><b>{dm()}</b></p>
-      <h1>Free spiny a bonusy <em>dnes</em><span class="sp-h1-pod">bez hľadania po desiatkach webov</span></h1>
+      <h1>Casino bonusy a free spiny <em>dnes</em><span class="sp-h1-pod">bez hľadania po desiatkach webov</span></h1>
       <div class="sp-valce" aria-label={`${suhrn.spinov} free spinov v dnešných akciách`}>
         {[...String(suhrn.spinov)].map((c, i) => <span class="sp-valec" style={`--c:${c};--i:${i}`} aria-hidden="true"><span>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => <i>{x}</i>)}</span></span>)}
         <span class="sp-valce__pod">free spinov<br>v {suhrn.akcii} akciách</span>
@@ -41,7 +41,7 @@ const faqHtml = `<div class="sp-faq">${faq.map(([q, a]) => `<details><summary>${
 <Fragment set:html={rychlyStart('home-start')} />
 <section class="sp-sekcia" id="dnes">
   <div class="sp-obal">
-    <div class="sp-hlava"><h2>Akcie, ktoré platia dnes</h2><p>Zoradené tak, aby navrchu bolo to, čo končí najskôr. Klik na casino ťa pošle priamo na registráciu alebo do akcie.</p></div>
+    <div class="sp-hlava"><h2>Akcie, ktoré platia dnes</h2><p>Zoradené tak, aby navrchu bolo to, čo končí najskôr. Klik na casino ťa pošle priamo na registráciu alebo do akcie. Aj s ďalšími casínami: <a href="/free-spiny-dnes/">free spiny dnes</a>.</p></div>
     <Fragment set:html={mriezka(akcie, { miesto: 'home' })} />
   </div>
 </section>

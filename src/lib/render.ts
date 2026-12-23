@@ -2,7 +2,7 @@
 import icons from '../data/ikony.json';
 import { NOW, TODAY, DAYS, dm, esc, parts, slugify, url } from './wp';
 import { odkaz, partneri } from './partneri';
-import { cislo, ostatne, platne, suhrn, tyzden, type Akcia } from './akcie';
+import { cislo, ostatnePlatne, platne, suhrn, tyzden, type Akcia } from './akcie';
 
 export const ikona = (m: keyof typeof icons) =>
 	`<svg class="sp-ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[m]}</svg>`;
@@ -84,7 +84,7 @@ const tag = (t: string) => `<em class="sp-start__tag sp-start__tag--${slugify(t)
 export const rychlyStart = (miesto: string, prvy?: string | null) =>
 	'<section class="sp-start" id="start" aria-labelledby="sp-start-h"><div class="sp-obal"><div class="sp-start__hlava"><h2 id="sp-start-h">Nový hráč? Začni tu</h2><ol class="sp-start__kroky"><li>Registrácia</li><li>Overenie účtu</li><li>Spiny v hre</li></ol></div><ul class="sp-start__zoznam">'
 	+ startData(prvy).map((x, i) => `<li class="sp-start__riadok${i ? '' : ' sp-start__riadok--top'}" style="${farby(x.slug)}">`
-		+ (i ? '' : `<i class="sp-start__stitok">${prvy === x.slug ? 'ponuka z tejto stránky' : 'najviac spinov zadarmo'}</i>`)
+		+ (i ? '' : `<i class="sp-start__stitok">${prvy === x.slug ? 'ponuka z tejto stránky' : 'najviac spinov u partnerov'}</i>`)
 		+ logo(x.slug, 'sp-logo sp-logo--maly', false)
 		+ `<span class="sp-start__text"><b>${esc(x.titul)}</b><small>${esc(x.nazov)} · ${esc(x.pozn)}</small>${tag(x.tag)}</span>`
 		+ aff(odkaz(x.slug), 'sp-start__cta', x.slug, miesto, 'Registrovať') + '</li>').join('')
@@ -105,10 +105,24 @@ export const tyzdenHtml = () => (Object.keys(tyzden).length ? '<div class="sp-ty
 
 /** Free spins at casinos we do not work with: information only, no outgoing link. */
 export function ostatneHtml(casino = '') {
-	const z = ostatne.filter((a) => (!casino || a.casino.toLowerCase().includes(casino.toLowerCase())) && (!a.plati_do_ts || Number(a.plati_do_ts) > NOW));
+	const z = ostatnePlatne.filter((a) => !casino || a.casino.toLowerCase().includes(casino.toLowerCase()));
 	return z.length ? '<div class="sp-ostatne"><ul class="sp-ostatne__zoznam">' + z.map((a) =>
 		`<li class="sp-ostatne__riadok"${a.plati_do_ts ? ` data-do="${a.plati_do_ts}"` : ''}><div class="sp-ostatne__hlava"><a class="sp-ostatne__casino" href="${url(a.strana)}">${esc(a.casino)}</a><b>${esc(a.suma + ' ' + a.typ.toLowerCase())}</b></div><p class="sp-ostatne__akcia">${esc(a.nazov)}</p><p class="sp-ostatne__pod">${esc(a.podmienky)}</p><p class="sp-ostatne__plati">Platí: ${esc(a.plati_do_text || 'neuvedené')}${a.hodnota_spinu ? ' · 1 spin ' + esc(a.hodnota_spinu) : ''}</p></li>`).join('')
 		+ '</ul><p class="sp-ostatne__pozn">S týmito casínami nespolupracujeme a nedávame na ne odkazy. Údaje sú z verejného prehľadu akcií, aktualizujeme ich niekoľkokrát denne. Presné podmienky si vždy over u prevádzkovateľa. 18+, hraj zodpovedne.</p></div>' : '';
+}
+
+/** Today's offers grouped by casino: partners first, then the other licensed casinos (no outgoing links). */
+export function podlaCasinaHtml() {
+	const riadok = (nazov: string, cesta: string, list: Akcia[]) => {
+		const n = list.length;
+		return `<li class="sp-ostatne__riadok"><div class="sp-ostatne__hlava"><h3><a class="sp-ostatne__casino" href="${url(cesta)}">${esc(nazov)} free spiny dnes</a></h3><b>${n} ${n === 1 ? 'akcia' : n < 5 ? 'akcie' : 'akcií'}</b></div>`
+			+ list.slice(0, 4).map((a) => `<p${a.plati_do_ts ? ` data-do="${a.plati_do_ts}"` : ''}><strong>${esc((a.druh === 'turnaj' ? 'Turnaj o ' : '') + a.suma.trim() + ' ' + (a.druh === 'turnaj' && !jeSpin(a) ? '' : typText(a.typ)))}</strong> · ${esc(a.nazov)}${a.podmienky ? ': ' + esc(a.podmienky.replace(/\.$/, '')) : ''}${a.hodnota_spinu ? ` (1 spin ${esc(a.hodnota_spinu)})` : ''}</p>`).join('')
+			+ (n > 4 ? `<p><a href="${url(cesta)}">Ďalšie akcie ${esc(nazov)}: ${n - 4}</a></p>` : '') + '</li>';
+	};
+	const moje = Object.keys(partneri).map((k) => riadok(partneri[k].nazov, partneri[k].free_spiny, [...platne(k)].sort((x, y) => Number(jeSpin(y)) - Number(jeSpin(x)))) ).filter((_, i) => platne(Object.keys(partneri)[i]).length);
+	const cudzie = [...new Set(ostatnePlatne.map((a) => a.partner))].map((k) => { const l = ostatnePlatne.filter((a) => a.partner === k); return riadok(l[0].casino, `/${k}-free-spiny/`, l); });
+	return '<div class="sp-ostatne"><ul class="sp-ostatne__zoznam">' + [...moje, ...cudzie].join('') + '</ul>'
+		+ (cudzie.length ? `<p class="sp-ostatne__pozn">S casínami ${esc([...new Set(ostatnePlatne.map((a) => a.casino))].join(', '))} nespolupracujeme a nedávame na ne odkazy. Ich akcie preberáme z verejného prehľadu niekoľkokrát denne, presné podmienky si over u prevádzkovateľa. 18+, hraj zodpovedne.</p>` : '') + '</div>';
 }
 
 /** Live block with a heading, used under lottery results and on content pages. */

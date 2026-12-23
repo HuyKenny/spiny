@@ -74,7 +74,7 @@
   "eurogold-game": "EuroGold Game",
   "tipsport-kontakt": "Tipsport kontakt",
   "tipsport-pobocky": "Tipsport pobočky",
-  "magnusbet-casino": "MagnusBet casino",
+  "magnusbet-casino": "MagnusBet bonus",
   "kajotwin-casino": "KajotWin casino",
   "ako-funguje-pretocenie-bonusu": "Ako funguje pretočenie bonusu",
   "sms-casino": "SMS casino",
@@ -87,7 +87,13 @@
   "najcastejsie-cisla-eurojackpot": "Eurojackpot najčastejšie čísla",
   "keno-10-tabulka-vyhier-sance": "Keno 10 tabuľka výhier",
   "blackjack-basic-strategia": "Blackjack stratégia",
-  "blackjack-pravidla": "Blackjack pravidlá"
+  "blackjack-pravidla": "Blackjack pravidlá",
+  "doublestar-free-spiny": "DoubleStar bonus a free spiny",
+  "narodeninovy-bonus-casino": "Narodeninový bonus v casine",
+  "slovmatic-free-spiny": "Slovmatic bonus",
+  "monacobet-free-spiny": "Monacobet bonus",
+  "cardwin-casino": "Cardwin casino bonus",
+  "admiral-casino": "Admiral casino bonus"
  },
  "clusters": [
   [
@@ -293,6 +299,7 @@
    "cardwin-casino",
    "magnusbet-casino",
    "doublestar-casino",
+   "doublestar-free-spiny",
    "tipsport-casino-zadarmo",
    "tipsport-kontakt",
    "tipsport-pobocky",
@@ -339,6 +346,20 @@
    "keno-10-overenie-tipu",
    "klub-keno",
    "keno-10"
+  ],
+  [
+   "narodeninovy-bonus-casino",
+   "slovmatic-free-spiny",
+   "monacobet-free-spiny",
+   "doublestar-free-spiny",
+   "magnusbet-casino",
+   "cardwin-casino",
+   "admiral-casino",
+   "free-spiny-za-registraciu",
+   "bonus-bez-vkladu",
+   "bonusy",
+   "promo-kody",
+   "free-spiny-dnes"
   ]
  ]
 }

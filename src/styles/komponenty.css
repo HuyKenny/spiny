@@ -479,6 +479,7 @@
 .sp-ostatne__riadok{border:2px solid #14110d;border-radius:14px;background:#fff;padding:12px 14px}
 .sp-ostatne__hlava{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .sp-ostatne__casino{font-weight:800;color:inherit}
+.sp-ostatne__hlava h3{margin:0;font-size:1.05rem}
 .sp-ostatne__hlava b{color:#c4163f}
 .sp-ostatne__riadok p{margin:4px 0 0;font-size:.92rem}
 .sp-ostatne__akcia{font-weight:700}

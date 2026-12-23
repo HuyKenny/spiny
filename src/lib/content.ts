@@ -74,5 +74,7 @@ export function soZivymBlokom(html: string, slug: string) {
 	const start = PENAZNE.includes(slug) || /-(casino|prihlasenie|aplikacia|promo-kod|pobocky|kontakt|free-spiny)$/.test(slug) ? rychlyStart(slug + '-start', partnerOfPage(slug)) : '';
 	const p = html.indexOf('</section>'), at = p < 0 ? 0 : p + 10;
 	const blok = html.includes('sp-mriezka') ? (p < 0 ? '' : start) : start + blokStranky(slug);   // rewritten pages carry their own offers
-	return html.slice(0, at) + blok + html.slice(at);
+	// "<Casino> free spiny dnes": the casino's own offers come before the general selection
+	const own = /^\s*<section[^>]*id="akcie"/.test(html.slice(at)) ? html.indexOf('</section>', at) + 10 : 0;
+	return own ? html.slice(0, at) + start + html.slice(at, own) + blok.slice(start.length) + html.slice(own) : html.slice(0, at) + blok + html.slice(at);
 }
