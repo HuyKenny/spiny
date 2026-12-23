@@ -1,0 +1,24 @@
+{
+ "type": "hra",
+ "slug": "sweet-bonanza",
+ "path": "/automaty-zdarma/sweet-bonanza/",
+ "title": "Sweet Bonanza",
+ "seo_title": "Sweet Bonanza zadarmo: demo automat bez registrácie | Spiny.sk",
+ "description": "Zahraj si Sweet Bonanza od Pragmatic Play zadarmo v demo verzii: bez registrácie a bez peňazí. Pravidlá, tipy a podobné automaty. 18+",
+ "date": "2026-10-10T18:54:01+02:00",
+ "modified": "2026-10-10T19:58:43+02:00",
+ "hra": {
+  "sl_id": "5483",
+  "vyrobca": "Pragmatic Play",
+  "typ": "Video automat",
+  "valce": "6",
+  "rtp": "96,51",
+  "volat": "vyššia",
+  "nahlad": "sweet-bonanza.webp",
+  "poradie": 3,
+  "tagy": [
+   "video"
+  ]
+ },
+ "html": "<p>Sweet Bonanza od Pragmatic Play je sladký video automat so 6 valcami. Podľa katalógu má RTP 96,51 % a vyššiu volatilitu. Výhry nevznikajú z línií, ale zo zhlukov: stačí 8 rovnakých symbolov kdekoľvek na obrazovke.</p>\n<p>Po výhre symboly miznú a nahrádzajú ich nové, takže sa v jednom kole môže vytvoriť viac výhier za sebou. V demo verzii si to vyskúšaj bez rizika.</p>"
+}

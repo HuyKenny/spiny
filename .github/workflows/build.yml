@@ -1,0 +1,75 @@
+name: build-deploy
+
+# Static site → Cloudflare Pages (project "spiny").
+#   push     = code: secret scan + build + checks + deploy; data only (import of offers, lottery results): no scan
+#   quick    = small fixes (CSS/JS/text): build + checks + deploy
+#   historia = weekly lottery history from tipos.sk + statistics + CSV, commit, deploy
+#   schedule = daily fallback build (the date on pages comes from the build), Monday also "historia"
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  schedule:
+    - cron: '10 4 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [quick, full, historia]
+        default: quick
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # a queued run must build the newest data, not the commit that started it
+          ref: main
+          fetch-depth: 2
+      - name: Which mode
+        id: m
+        run: |
+          mode="${{ inputs.mode || 'full' }}"
+          if [ "${{ github.event_name }}" = schedule ]; then mode=quick; [ "$(date +%u)" = 1 ] && mode=historia; fi
+          if [ "${{ github.event_name }}" = push ] && ! git diff --name-only HEAD^ HEAD | grep -qv '^data/'; then mode=quick; fi
+          echo "mode=$mode" | tee -a "$GITHUB_OUTPUT"
+      - name: Secret scan (gitleaks)
+        if: steps.m.outputs.mode == 'full'
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz -C /tmp gitleaks
+          /tmp/gitleaks dir . --redact --config .gitleaks.toml
+      - name: Lottery history
+        if: steps.m.outputs.mode == 'historia'
+        continue-on-error: true
+        run: |
+          python3 scripts/loterie-historia.py
+          git add data
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "data: weekly lottery history"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build + checks
+        env:
+          SLOTSLAUNCH_TOKEN: ${{ secrets.SLOTSLAUNCH_TOKEN }}
+          SPINY_PREVADZKOVATEL: ${{ secrets.SPINY_PREVADZKOVATEL }}
+        run: npm run build
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler pages project list | grep -qw spiny || npx wrangler pages project create spiny --production-branch=main
+          npx wrangler pages deploy dist --project-name=spiny --branch=main --commit-hash=$(git rev-parse HEAD) --commit-dirty=true

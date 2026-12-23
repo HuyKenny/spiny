@@ -1,0 +1,5 @@
+[extend]
+useDefault = true
+[allowlist]
+description = "IndexNow key file, content and lottery data"
+paths = ['''public/[0-9a-f]{32}\.txt''', '''src/data/.*''', '''data/.*''', '''seed/live-urls\.json''', '''node_modules/.*''']

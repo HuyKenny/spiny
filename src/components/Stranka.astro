@@ -1,0 +1,16 @@
+---
+// Content page: "modern" pages carry their own hero, the rest get a plain header. Live offers are inserted under the hero.
+import type { Doc } from '../lib/data';
+import { blokStranky, expand, faqSchema, soZivymBlokom, suvisiace } from '../lib/content';
+import { HRY } from '../lib/loterie';
+const { doc } = Astro.props as { doc: Doc };
+const html = expand(doc.html), lot = Boolean(HRY[doc.slug]);
+---
+<article class={`sp-stranka${doc.layout === 'modern' ? ' sp-stranka--modern' : ''}`}>
+  {doc.layout === 'modern' ? <Fragment set:html={soZivymBlokom(html, doc.slug)} /> : <>
+    <header class="sp-stranka__hlava"><div class="sp-obal sp-obal--uzke"><h1 set:html={doc.title} /></div></header>
+    {lot && <Fragment set:html={blokStranky(doc.slug)} />}
+    <div class={`sp-obal sp-obal--uzke sp-prose${lot ? ' sp-prose--po-bloku' : ''}`} set:html={html} /></>}
+  <div class="sp-obal" set:html={suvisiace(doc.slug)} />
+  <Fragment set:html={faqSchema(html)} />
+</article>

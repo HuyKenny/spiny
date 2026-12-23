@@ -1,0 +1,24 @@
+{
+ "type": "hra",
+ "slug": "great-rhino",
+ "path": "/automaty-zdarma/great-rhino/",
+ "title": "Great Rhino",
+ "seo_title": "Great Rhino zadarmo: demo automat bez registrácie | Spiny.sk",
+ "description": "Zahraj si Great Rhino od Pragmatic Play zadarmo v demo verzii: bez registrácie a bez peňazí. Pravidlá, tipy a podobné automaty. 18+",
+ "date": "2026-10-10T18:54:06+02:00",
+ "modified": "2026-10-10T19:58:43+02:00",
+ "hra": {
+  "sl_id": "5405",
+  "vyrobca": "Pragmatic Play",
+  "typ": "Video automat",
+  "valce": "5",
+  "rtp": "",
+  "volat": "",
+  "nahlad": "great-rhino.webp",
+  "poradie": 17,
+  "tagy": [
+   "video"
+  ]
+ },
+ "html": "<p>Great Rhino od Pragmatic Play je automat v africkom štýle s nosorožcom ako hlavným symbolom. Hrá sa na 5 valcoch. Podľa údajov v katalógu patrí medzi hry s jackpotom, ktorý je však v demo verzii len ukážkový.</p>"
+}

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Casino from '../components/Casino.astro';
+import Clanok from '../components/Clanok.astro';
+import Dnes from '../components/Dnes.astro';
+import Hra from '../components/Hra.astro';
+import Stranka from '../components/Stranka.astro';
+import { all, type Doc } from '../lib/data';
+import { docHead, virtualHead } from '../lib/head';
+import { virtualPages, type Virtual } from '../lib/loterie';
+import { partnerOfPage } from '../lib/partneri';
+
+export function getStaticPaths() {
+	const key = (p: string) => p.slice(1, -1);
+	return [...all.filter((d) => d.path !== '/').map((doc) => ({ params: { path: key(doc.path) }, props: { doc } })), ...virtualPages().map((v) => ({ params: { path: key(v.path) }, props: { v } }))];
+}
+const { doc, v } = Astro.props as { doc?: Doc; v?: Virtual };
+const partner = doc && (doc.type === 'casino' ? doc.slug : partnerOfPage(doc.slug));
+---
+{v ? <Base head={virtualHead(v)} path={v.path}><Fragment set:html={v.html} /></Base>
+	: <Base head={docHead(doc!)} path={doc!.path} partner={partner} body={doc!.type}>
+		{doc!.type === 'casino' ? <Casino doc={doc!} /> : doc!.type === 'hra' ? <Hra doc={doc!} /> : doc!.type === 'post' ? <Clanok doc={doc!} /> : doc!.slug === 'free-spiny-dnes' ? <Dnes doc={doc!} /> : <Stranka doc={doc!} />}
+	</Base>}

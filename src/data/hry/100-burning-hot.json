@@ -1,0 +1,25 @@
+{
+ "type": "hra",
+ "slug": "100-burning-hot",
+ "path": "/automaty-zdarma/100-burning-hot/",
+ "title": "100 Burning Hot",
+ "seo_title": "100 Burning Hot zadarmo: demo automat bez registrácie | Spiny.sk",
+ "description": "Zahraj si 100 Burning Hot od Amusnet zadarmo v demo verzii: bez registrácie a bez peňazí. Pravidlá, tipy a podobné automaty. 18+",
+ "date": "2026-10-10T18:54:02+02:00",
+ "modified": "2026-10-10T19:58:43+02:00",
+ "noindex": true,
+ "hra": {
+  "sl_id": "11108",
+  "vyrobca": "Amusnet",
+  "typ": "Ovocný automat",
+  "valce": "5",
+  "rtp": "",
+  "volat": "",
+  "nahlad": "100-burning-hot.webp",
+  "poradie": 7,
+  "tagy": [
+   "ovocne"
+  ]
+ },
+ "html": ""
+}

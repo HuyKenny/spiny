@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "include": [
+  "/loto-vysledky/*",
+  "/loto-5-z-35-vysledky/*",
+  "/eurojackpot-vysledky/*",
+  "/euromiliony-vysledky/*",
+  "/keno-10-vysledky/*",
+  "/extra-vyplata-vysledky/*",
+  "/vsetko-alebo-nic-vysledky/*"
+ ],
+ "exclude": []
+}

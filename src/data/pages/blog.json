@@ -1,0 +1,14 @@
+{
+ "type": "page",
+ "slug": "blog",
+ "path": "/blog/",
+ "title": "Blog",
+ "seo_title": "Blog o free spinoch, bonusoch a lotériách | Spiny.sk",
+ "description": "Blog Spiny.sk: šance v pokri, rulete a blackjacku, ako fungujú automaty, pretočenie bonusu, zákon o hazarde a lotérie TIPOS. S výpočtami.",
+ "date": "2022-11-10T14:13:39+01:00",
+ "modified": "2026-10-25T23:46:55+01:00",
+ "read": "Menej ako minútu",
+ "keywords": "blog online casino, free spiny blog",
+ "layout": "modern",
+ "html": "<div class=\"spiny-modern\">\n\n<section class=\"spiny-hero spiny-band\"><div class=\"spiny-hero-grid\"><div>\n<div class=\"spiny-kicker\">18+ | Blog Spiny.sk</div>\n<h1>Blog o free spinoch, <span>bonusoch a lotériách</span></h1>\n<p class=\"spiny-hero-lead\">Vysvetlenia bez omáčky: ako funguje pretočenie bonusu, aké sú šance v pokri, rulete a blackjacku, ako fungujú automaty a čo hovorí zákon o hazardných hrách. S výpočtami a simuláciami, plus týždenný prehľad akcií slovenských casín.</p>\n<div class=\"spiny-actions\"><a class=\"spiny-btn spiny-btn-primary\" href=\"/free-spiny-dnes/\">Free spiny dnes</a><a class=\"spiny-btn spiny-btn-secondary\" href=\"/casina/\">Porovnanie casín</a></div>\n</div></div></section>\n\n<section class=\"spiny-section spiny-band\" id=\"clanky\"><div class=\"spiny-prose\">\n<span class=\"spiny-label\">Články</span>\n<h2>Najnovšie z blogu</h2>\n</div>\n{{spiny_blog {}}}\n</section>\n\n<section class=\"spiny-section spiny-section-soft spiny-band\"><div class=\"spiny-note\"><strong>Hraj zodpovedne.</strong> Hazardné hry sú len pre osoby 18+ a môžu spôsobiť závislosť. Články na blogu sú informačné a nenahrádzajú právne ani daňové poradenstvo.</div></section>\n\n</div>"
+}

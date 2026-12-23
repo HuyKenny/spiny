@@ -1,0 +1,99 @@
+/* ===== Pôvodné stránky (triedy spiny-* z obsahu, 6/2026) =====
+   Obsah zostal, tu ho len prevlékame do nového vzhľadu. */
+.sp-hero h1 { position: relative; z-index: 0; }
+.spiny-modern { color: var(--ink); }
+.spiny-modern a { text-decoration-thickness: 2px; }
+.spiny-band { padding-left: max(16px, calc((100vw - var(--obal)) / 2 + 28px)); padding-right: max(16px, calc((100vw - var(--obal)) / 2 + 28px)); }
+@media (max-width: 699px) { .spiny-band { padding-left: 16px; padding-right: 16px; } }
+
+/* hero */
+.spiny-hero { background: var(--ink); color: var(--papier); padding-top: clamp(36px, 6vw, 68px); padding-bottom: clamp(36px, 6vw, 60px); position: relative; overflow: hidden; }
+.spiny-hero::after {
+  content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
+  border: 2.5px dashed rgba(255, 210, 63, .35); pointer-events: none;
+}
+@media (max-width: 899px) { .spiny-hero::after { display: none; } }
+.spiny-hero-grid { display: grid; gap: 32px; position: relative; z-index: 1; }
+@media (min-width: 980px) { .spiny-hero-grid:has(.spiny-hero-card) { grid-template-columns: 1.3fr .9fr; align-items: center; } }
+.spiny-kicker {
+  display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink); background: var(--citron); padding: 6px 12px; border-radius: 6px; transform: rotate(-2deg); margin-bottom: 18px;
+}
+.spiny-hero h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); color: var(--papier); margin: 0 0 .35em; }
+.spiny-hero h1 span { color: var(--citron); }
+.spiny-hero-lead { color: #e8dcc7; font-size: 1.08rem; max-width: 680px; }
+.spiny-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 24px; }
+.spiny-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em; text-decoration: none !important;
+  border: 2px solid var(--ink); border-radius: 999px; padding: .75em 1.3em; font: 800 1rem/1 var(--font-h);
+  transition: transform .15s, box-shadow .15s;
+}
+.spiny-btn-primary { background: var(--citron); color: var(--ink) !important; box-shadow: var(--tien-maly); }
+.spiny-hero .spiny-btn-primary { border-color: var(--citron); box-shadow: 4px 4px 0 var(--ceresna); }
+.spiny-btn-primary:hover { transform: translate(-2px, -2px); box-shadow: var(--tien); }
+.spiny-btn-secondary { background: transparent; color: inherit !important; border-color: currentColor; }
+.spiny-btn-secondary:hover { background: var(--papier); color: var(--ink) !important; }
+
+.spiny-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 34px; border: 2px solid #4a3f33; border-radius: var(--r); position: relative; z-index: 1; }
+@media (min-width: 760px) { .spiny-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.spiny-stat { padding: 14px 16px; border-right: 1.5px dashed #4a3f33; border-bottom: 1.5px dashed #4a3f33; }
+.spiny-stat em { display: block; font-style: normal; font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: #a99c88; font-weight: 700; }
+.spiny-stat b { display: block; font: 800 1.45rem/1.2 var(--font-h); color: var(--citron); }
+.spiny-stat span { font-size: .85rem; color: #d9cdb8; }
+
+.spiny-hero-card { background: var(--biela); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--r); box-shadow: 6px 6px 0 var(--ceresna); padding: 18px; transform: rotate(1.5deg); }
+.spiny-hero-card-top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.spiny-hero-card-label { background: var(--ink); color: var(--citron); font-size: .72rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; }
+.spiny-hero-casino img { max-height: 40px; width: auto; }
+.spiny-bonus-value, .spiny-hero-card-bonus strong { font: 800 1.9rem/1.1 var(--font-h); display: block; margin: 10px 0; color: var(--ceresna-tma); }
+
+/* sekcie */
+.spiny-section { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(40px, 6vw, 72px); }
+.spiny-section-soft { background: var(--papier-2); border-block: 2px solid var(--ink); margin-top: -2px; }
+.spiny-section-dark { background: var(--ink); color: var(--papier); }
+.spiny-section-dark h2, .spiny-section-dark h3 { color: var(--papier); }
+.spiny-prose { max-width: 780px; }
+.spiny-prose h2 { margin-bottom: .45em; }
+.spiny-prose ul, .spiny-prose ol { padding-left: 1.2em; }
+.spiny-label, .spiny-section-head .spiny-label {
+  display: inline-block; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--ceresna-tma);
+  border-bottom: 2.5px solid var(--citron); margin-bottom: 10px; padding-bottom: 2px;
+}
+.spiny-section-head { display: grid; gap: 4px 40px; margin-bottom: 26px; }
+.spiny-section-head h2 { margin: 0; }
+.spiny-section-head p { color: var(--seda); margin: 0; max-width: 520px; }
+@media (min-width: 900px) { .spiny-section-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+
+/* karty */
+.spiny-live-grid, .spiny-bonus-grid, .spiny-type-grid, .spiny-quick-grid, .spiny-category-grid, .spiny-card-stack {
+  display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+.spiny-live-card, .spiny-bonus-card, .spiny-type-card, .spiny-quick-card, .spiny-category-card, .spiny-card, .spiny-featured {
+  display: flex; flex-direction: column; gap: 8px; background: var(--biela); color: var(--ink); border: 2px solid var(--ink);
+  border-radius: var(--r); box-shadow: var(--tien); padding: 18px; text-decoration: none;
+}
+.spiny-live-card .spiny-btn, .spiny-bonus-card .spiny-btn { margin-top: auto; }
+.spiny-live-brand { display: flex; align-items: center; gap: 10px; }
+.spiny-live-brand img { width: 44px; height: 44px; object-fit: contain; border: 2px solid var(--ink); border-radius: 10px; background: #fff; padding: 3px; }
+.spiny-live-brand b { font-family: var(--font-h); font-size: 1.1rem; }
+.spiny-live-card strong, .spiny-bonus-amount { font: 800 1.55rem/1.15 var(--font-h); }
+.spiny-live-card p, .spiny-type-card p, .spiny-category-card p { color: var(--seda); font-size: .93rem; margin: 0; }
+.spiny-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.spiny-tag { font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--papier-2); border: 1.5px solid var(--ciara); }
+.spiny-bonus-card { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.spiny-bonus-logo img { max-height: 44px; width: auto; }
+.spiny-bonus-main { flex: 1 1 180px; }
+.spiny-bonus-side { display: flex; flex-direction: column; gap: 8px; }
+.spiny-quick-number { font: 800 2rem/1 var(--font-h); color: var(--ceresna); }
+.spiny-category-card:hover, .spiny-type-card:hover, .spiny-quick-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.spiny-checks { list-style: none; padding: 0; }
+.spiny-checks li { padding-left: 30px; position: relative; margin-bottom: 8px; }
+.spiny-checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--mata); border: 2px solid var(--ink); }
+
+.spiny-note { background: var(--biela); border: 2px dashed var(--ink); border-radius: var(--r); padding: 18px 20px; font-size: .92rem; max-width: 900px; }
+.spiny-content { max-width: 780px; }
+.wp-block-spacer { height: 24px !important; }
+
+/* recenzie ACES (obsah organization) */
+.sp-recenzia .sp-prose { padding-top: 8px; }
+.sp-recenzia .sp-hero__in { padding-bottom: 48px; }

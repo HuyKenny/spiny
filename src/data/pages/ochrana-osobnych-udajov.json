@@ -1,0 +1,13 @@
+{
+ "type": "page",
+ "slug": "ochrana-osobnych-udajov",
+ "path": "/ochrana-osobnych-udajov/",
+ "title": "Ochrana osobných údajov",
+ "seo_title": "Ochrana osobných údajov - Spiny",
+ "description": "Spiny.sk nemá registráciu ani formuláre, takže od teba nezbierame meno, e-mail ani iné kontaktné údaje.",
+ "date": "2026-10-10T17:40:13+02:00",
+ "modified": "2026-10-11T10:02:17+02:00",
+ "read": "1 minúta",
+ "layout": "prose",
+ "html": "<p>Spiny.sk nemá registráciu ani formuláre, takže od teba nezbierame meno, e-mail ani iné kontaktné údaje.</p>\n<h2>Čo zbierame</h2>\n<ul>\n<li><strong>Anonymnú štatistiku návštevnosti</strong> cez Google Analytics 4 — aké stránky sa čítajú a na ktoré casíno sa kliká. Google pritom spracúva IP adresu a údaje o prehliadači.</li>\n<li><strong>Technické logy servera</strong> (IP adresa, čas požiadavky) na zabezpečenie webu. Uchovávajú sa krátko a nepoužívame ich na nič iné.</li>\n</ul>\n<h2>Partnerské odkazy</h2>\n<p>Keď klikneš na odkaz casína, presmerujeme ťa cez partnerskú sieť, ktorá si uloží informáciu, že si prišiel od nás. Pri registrácii v casíne už platia zásady ochrany údajov daného casína.</p>\n<h2>Správca údajov</h2>\n<p>Správcom osobných údajov je %%MENO%%, %%ADRESA%%, Česká republika, IČO %%ICO%%. Kontakt: <a href=\"mailto:info@spiny.sk\">info@spiny.sk</a>. Ak nám napíšeš e-mail, spracujeme tvoju e-mailovú adresu a obsah správy len na to, aby sme ti odpovedali, a uchováme ich po dobu potrebnú na vybavenie požiadavky.</p>\n<h2>Kto ďalší údaje spracúva</h2>\n<ul>\n<li><strong>Google Analytics 4</strong> (štatistika návštevnosti, Google Ireland Limited).</li>\n<li><strong>Cloudflare</strong> (zabezpečenie a rýchle doručovanie stránok).</li>\n<li><strong>WEDOS Internet, a. s.</strong> (hosting a pošta).</li>\n</ul>\n<h2>Tvoje práva</h2>\n<p>Máš právo vedieť, aké údaje o tebe spracúvame, žiadať ich opravu alebo vymazanie a podať sťažnosť na Úrade pre ochranu osobných údajov ČR alebo na Úrade na ochranu osobných údajov SR. Zber štatistiky môžeš obmedziť aj v nastaveniach prehliadača alebo doplnkom na blokovanie sledovania.</p>\n<h2>Cookies a analytika</h2>\n<p>Nevyhnutné fungovanie webu cookies nevyžaduje. Ak klikneš na „Povoliť“, zapneme Google Analytics 4 (poskytovateľ Google Ireland Ltd.), ktorý si ukladá cookies a zbiera anonymizované štatistiky návštevnosti (navštívené stránky, zariadenie, približná lokalita, kliknutia na partnerské odkazy). Bez súhlasu (tlačidlo „Len nevyhnutné“) sa analytické cookies neukladajú. Voľbu uložíme v tvojom prehliadači a môžeš ju kedykoľvek zmeniť cez odkaz „Nastavenia cookies“ v pätičke. Google Search Console nám dáva len súhrnné údaje o vyhľadávaní a na tvojom zariadení nič neukladá.</p>"
+}

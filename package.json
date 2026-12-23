@@ -1,0 +1,16 @@
+{
+  "name": "spiny",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spiny.sk – free spiny, casino bonuses and TIPOS lottery results (static site, Astro)",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "prebuild": "node scripts/build-static.mjs",
+    "build": "astro build",
+    "postbuild": "node scripts/check-dist.mjs",
+    "dev": "astro dev"
+  },
+  "dependencies": { "astro": "7.3.8" },
+  "devDependencies": { "wrangler": "^4.151.3" }
+}

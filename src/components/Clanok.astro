@@ -1,0 +1,17 @@
+---
+// Blog post or old daily post.
+import { blog, type Doc } from '../lib/data';
+import { blogKarty, blokStranky, expand, faqSchema, suvisiace } from '../lib/content';
+import { dmy } from '../lib/wp';
+const { doc } = Astro.props as { doc: Doc };
+const telo = expand(doc.html), suv = suvisiace(doc.slug);
+const dalsie = doc.section === 'Blog' ? blogKarty(blog.filter((p) => p !== doc).slice(0, 3)) : '';
+---
+<article class="sp-clanok">
+  <header class="sp-stranka__hlava"><div class="sp-obal sp-obal--uzke"><p class="sp-meta">{dmy(Date.parse(doc.date) / 1000)}</p><h1 set:html={doc.title} /></div></header>
+  {doc.thumb && <div class="sp-obal sp-obal--uzke"><figure class="sp-clanok__obr"><Fragment set:html={doc.thumb.large} />{doc.thumb.caption && <figcaption set:html={doc.thumb.caption} />}</figure></div>}
+  <div class="sp-obal sp-obal--uzke sp-prose" set:html={telo + faqSchema(telo)} />
+  <Fragment set:html={blokStranky('')} />
+  {suv && <div class="sp-obal sp-obal--uzke" set:html={suv} />}
+  {dalsie && <aside class="sp-obal sp-obal--uzke sp-citaj-dalej"><h2>Čítaj ďalej</h2><Fragment set:html={dalsie} /></aside>}
+</article>

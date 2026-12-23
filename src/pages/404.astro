@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { platne } from '../lib/akcie';
+import { mriezka } from '../lib/render';
+---
+<Base head={'<title>Stránka sa nenašla | Spiny.sk</title>\n<meta name="robots" content="noindex, follow">'} path="/404/">
+<section class="sp-sekcia sp-404">
+  <div class="sp-obal sp-obal--uzke">
+    <p class="sp-404__valce" aria-hidden="true"><span>4</span><span>0</span><span>4</span></p>
+    <h1>Tentoraz nič nepadlo</h1>
+    <p>Stránka, ktorú hľadáš, tu nie je. Dnešné akcie ale bežia ďalej:</p>
+  </div>
+  <div class="sp-obal" set:html={mriezka(platne(), { filtre: false, limit: 3, miesto: '404' })} />
+</section>
+</Base>

@@ -1,0 +1,53 @@
+---
+// /free-spiny-dnes/ — the main daily page.
+import { denne, type Doc } from '../lib/data';
+import { expand, faqSchema } from '../lib/content';
+import { buduce, platne, suhrn } from '../lib/akcie';
+import { mriezka, ostatneHtml, partneriHtml, rychlyStart, tyzdenHtml } from '../lib/render';
+import { DAYS, TODAY, dateWords, dm, parts, url } from '../lib/wp';
+const { doc } = Astro.props as { doc: Doc };
+const telo = expand(doc.html), coskoro = buduce(null, 8), tyzden = tyzdenHtml(), ostatne = ostatneHtml();
+---
+<section class="sp-hero sp-hero--uzky">
+  <div class="sp-obal sp-hero__in">
+    <div class="sp-hero__text">
+      <p class="sp-razitko"><span>{DAYS[TODAY.wd - 1]}</span><b>{dm()}</b></p>
+      <h1>Free spiny dnes <span class="sp-h1-pod">{dateWords()} · {suhrn.akcii} akcií · {suhrn.spinov}+ spinov</span></h1>
+      <div class="sp-hero__lead" set:html={expand(doc.intro ?? '')} />
+      <p class="sp-hero__cas">Naposledy skontrolované {dm(suhrn.import)} o {parts(suhrn.import).time} · ďalšia kontrola do 6 hodín</p>
+    </div>
+  </div>
+</section>
+<Fragment set:html={rychlyStart('fsd-start')} />
+<section class="sp-sekcia" id="dnes"><div class="sp-obal" set:html={mriezka(platne(), { miesto: 'free-spiny-dnes' })} /></section>
+{coskoro.length > 0 && <section class="sp-sekcia sp-sekcia--papier" id="coskoro">
+  <div class="sp-obal">
+    <div class="sp-hlava"><h2>Čoskoro začne</h2><p>Casína zverejňujú promo akcie vopred. Tieto začnú v najbližších dňoch.</p></div>
+    <Fragment set:html={mriezka(coskoro, { filtre: false, miesto: 'coskoro' })} />
+  </div>
+</section>}
+<section class="sp-sekcia sp-sekcia--papier"><div class="sp-obal sp-obal--uzke sp-prose" set:html={telo + faqSchema(telo)} /></section>
+{tyzden && <section class="sp-sekcia sp-sekcia--papier">
+  <div class="sp-obal">
+    <div class="sp-hlava"><h2>Pravidelné akcie podľa dní</h2><p>Dnešný deň je zvýraznený.</p></div>
+    <Fragment set:html={tyzden} />
+  </div>
+</section>}
+{ostatne && <section class="sp-sekcia">
+  <div class="sp-obal">
+    <div class="sp-hlava"><h2>Free spiny aj u ďalších licencovaných casín</h2><p>Ponuky, ktoré dnes bežia mimo našich partnerov. Za pretočenie alebo hranie, nie za registráciu.</p></div>
+    <Fragment set:html={ostatne} />
+  </div>
+</section>}
+<section class="sp-sekcia">
+  <div class="sp-obal">
+    <div class="sp-hlava"><h2>Ešte nemáš účet? Začni vstupným bonusom</h2></div>
+    <Fragment set:html={partneriHtml('fsd-partneri')} />
+  </div>
+</section>
+<section class="sp-sekcia sp-sekcia--papier">
+  <div class="sp-obal sp-obal--uzke">
+    <div class="sp-hlava"><h2>Archív posledných dní</h2><p>Čo pribudlo a čo skončilo — deň po dni.</p></div>
+    <ul class="sp-archiv">{denne.slice(0, 7).map((p) => <li><a href={url(p.path)} set:html={p.title} /></li>)}</ul>
+  </div>
+</section>

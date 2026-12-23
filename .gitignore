@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+__pycache__/
+.env*
+.dev.vars
+public/_redirects
+public/wp-content/themes/spiny-child/assets/main.css
+public/wp-content/themes/spiny-child/assets/main.js
+src/data/versions.json
+public/wp-content/uploads/loterie-data/
+scripts/.tv.cjs

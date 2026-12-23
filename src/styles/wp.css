@@ -1,0 +1,4 @@
+/* The few WordPress core rules the content relied on. */
+:where(body) { margin: 0; }
+:where(figure) { margin: 0 0 1em; }
+img:is([sizes=auto i],[sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px; }

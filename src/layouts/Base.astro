@@ -1,0 +1,110 @@
+---
+// Shell of every page: head, header with menu, footer, sticky sign-up bar, cookie bar.
+import MENU from '../data/menu.json';
+import v from '../data/versions.json';
+import Logo from './Logo.astro';
+import { partneri, odkaz } from '../lib/partneri';
+import { suhrn } from '../lib/akcie';
+import { startData } from '../lib/render';
+import { HRY } from '../lib/loterie';
+import { operator } from '../lib/operator';
+import { TODAY, dmy, parts, url } from '../lib/wp';
+
+interface Props { head: string; path: string; partner?: string | null; body?: string }
+const { head, path, partner = null, body = '' } = Astro.props;
+const T = '/wp-content/themes/spiny-child/assets/';
+const menu = (MENU as [string, string, [string, string][]?][]).map(([n, h, s]) => [n, h, s && [...s,
+	...(h === '/casina/' ? Object.values(partneri).map((p) => [p.nazov + ' recenzia', p.recenzia]) : []),
+	...(h === '/vysledky-loterii/' ? Object.entries(HRY).map(([k, x]) => [x.nazov, `/${k}/`]) : [])]] as const);
+const x = startData(partner)[0];
+const GA = 'G-1LZ0C9PZ1R';
+const consent = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('sp_cookie')==='ano'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}";
+const footer = [['Free spiny dnes', '/free-spiny-dnes/'], ['Za registráciu', '/free-spiny-za-registraciu/'], ['Bonus bez vkladu', '/bonus-bez-vkladu/'], ['Promo kódy', '/promo-kody/'], ['Automaty zdarma', '/automaty-zdarma/'], ['Nové online casino', '/nove-online-casino/'], ['Najlepšie online casino', '/casina/'], ['Zoznam všetkých casín', '/online-kasina/'], ['Všetky bonusy', '/bonusy/']];
+const checked = suhrn.import ? `${dmy(suhrn.import)} o ${parts(suhrn.import).time}` : dmy();
+---
+<!doctype html>
+<html lang="sk-SK" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href={url(`${T}ikony/favicon.svg?v=${v.icon}`)} type="image/svg+xml">
+<link rel="icon" href={url(`${T}ikony/favicon-32.png?v=${v.icon}`)} sizes="32x32" type="image/png">
+<link rel="icon" href={url(`${T}ikony/favicon-192.png?v=${v.icon}`)} sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href={url(`${T}ikony/apple-touch-icon.png?v=${v.icon}`)}>
+<script is:inline set:html={consent}></script>
+<Fragment set:html={head} />
+<link rel="alternate" type="application/rss+xml" title="RSS kanál: Spiny »" href="https://spiny.sk/feed/">
+<link rel="preload" href={`${T}fonts/bricolage-normal-latin.woff2`} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={`${T}fonts/figtree-normal-latin.woff2`} as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#16120e">
+<link rel="dns-prefetch" href="//go.affilmaster.com">
+<link rel="dns-prefetch" href="//www.tipsport.sk">
+<link rel="dns-prefetch" href="//record.affiliates.allwyn.sk">
+<link rel="dns-prefetch" href="//record.kajotintacto.sk">
+<link rel="stylesheet" href={`${T}main.css?ver=${v.css}`}>
+<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA}`}></script>
+<script is:inline set:html={`gtag('js',new Date());gtag('config','${GA}',{});`}></script>
+</head>
+<body class={`${body} sp`.trim()}>
+<a class="sp-skip" href="#obsah">Preskočiť na obsah</a>
+<div class="sp-pas" role="note"><span class="sp-18">18+</span> Hraj s rozumom. Len licencované casína ÚRHH. <a href={url('/zodpovedne-hranie/')}>Zodpovedné hranie</a></div>
+<header class="sp-hlavicka">
+  <div class="sp-obal sp-hlavicka__in">
+    <a class="sp-znacka" href={url('/')} aria-label="Spiny.sk – domov"><Logo /></a>
+    <button class="sp-burger" type="button" aria-expanded="false" aria-controls="sp-nav"><span></span><span></span><span></span><b class="sp-sr">Menu</b></button>
+    <nav id="sp-nav" class="sp-nav" aria-label="Hlavné menu">
+      <ul class="sp-menu">{menu.map(([n, h, sub]) => sub
+        ? <li class="has-sub"><a href={url(h)} aria-current={h === path ? 'page' : undefined}>{n}</a><button type="button" class="sp-sub-tlac" aria-expanded="false" aria-label={`Rozbaliť ${n}`}><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 4.8 5-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><ul class="sp-sub">{sub.map(([a, b]) => <li><a href={url(b)}>{a}</a></li>)}</ul></li>
+        : <li><a href={url(h)} aria-current={h === path ? 'page' : undefined}>{n}</a></li>)}</ul>
+      <a class="sp-nav__dnes" href={url('/free-spiny-dnes/')}><span class="sp-pulz" aria-hidden="true"></span>{suhrn.akcii} akcií dnes</a>
+    </nav>
+  </div>
+</header>
+<main id="obsah" class="sp-main">
+<slot />
+</main>
+<footer class="sp-pata">
+  <div class="sp-obal">
+    <div class="sp-pata__vrch">
+      <div class="sp-pata__o">
+        <a class="sp-znacka" href={url('/')}><Logo /></a>
+        <p>Každý deň prechádzame promo akcie slovenských licencovaných casín a nechávame tu len tie, ktoré naozaj platia. Bez hľadania po desiatkach webov.</p>
+      </div>
+      <div><h3>Partnerské casína</h3><ul>{Object.values(partneri).map((p) => <li><a href={url(p.recenzia)}>{p.nazov}</a></li>)}</ul></div>
+      <div><h3>Free spiny</h3><ul>{footer.map(([n, h]) => <li><a href={url(h)}>{n}</a></li>)}</ul></div>
+      <div><h3>Výsledky lotérií</h3><ul><li><a href={url('/vysledky-loterii/')}>Všetky výsledky</a></li>{Object.entries(HRY).map(([k, h]) => <li><a href={url(`/${k}/`)}>{h.nazov} výsledky</a></li>)}</ul></div>
+      <div>
+        <h3>Spiny.sk</h3>
+        <ul>
+          <li><a href={url('/o-nas/')}>Ako vyberáme akcie</a></li>
+          <li><a href={url('/zodpovedne-hranie/')}>Zodpovedné hranie</a></li>
+          <li><a href={url('/blog/')}>Blog</a></li>
+          <li><a href={url('/ochrana-osobnych-udajov/')}>Ochrana osobných údajov</a></li>
+          <li><a href="#" data-cookie-otvor>Nastavenia cookies</a></li>
+          <li><a href={url('/kontakt/')}>Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sp-pata__pravne">
+      <p><span class="sp-18 sp-18--velke">18+</span> Hazardné hry sú určené len osobám starším ako 18 rokov a môžu spôsobiť závislosť. Spiny.sk nie je prevádzkovateľ hazardných hier — uvádzame len casína s licenciou <a href="https://www.urhh.sk/" rel="noopener" target="_blank">Úradu pre reguláciu hazardných hier</a>. Ak ti hra prerastá cez hlavu, môžeš sa zapísať do <a href="https://www.urhh.sk/" rel="noopener" target="_blank">registra vylúčených osôb</a>.</p>
+      <p>Odkazy na casína sú partnerské — keď sa cez ne zaregistruješ, môžeme dostať províziu. Na podmienky bonusu to nemá vplyv. Fotografie: <a href="https://www.pexels.com/" rel="noopener" target="_blank">Pexels</a>.</p>
+      <p>Prevádzkovateľ: {operator('%%MENO%%, %%ADRESA%%')}, IČO {operator('%%ICO%%')} (nie je platiteľ DPH) · <a href="mailto:info@spiny.sk">info@spiny.sk</a></p>
+      <p>Vyškolený affiliate partner podľa <a href="https://www.iprh.cz/kodex-reklamy/#seznam" rel="noopener" target="_blank" style="display:inline-block;padding:12px 0;margin:-12px 0">Kódexu reklamy na hazardné hry (IPRH)</a>.</p>
+      <p class="sp-pata__copy">© {TODAY.y} Spiny.sk · aktualizované {checked}</p>
+    </div>
+  </div>
+</footer>
+<div class="sp-lepiaca" id="sp-lepiaca" hidden>
+  <span class="sp-lepiaca__text"><b>{x.titul}</b><small>{x.nazov} · 18+</small></span>
+  <a class="sp-lepiaca__cta" href={odkaz(x.slug)} target="_blank" rel="nofollow sponsored noopener" data-sp-klik={x.slug} data-sp-miesto="lepiaca-lista">Registrovať</a>
+</div>
+<div class="sp-cookie" id="sp-cookie" role="dialog" aria-label="Cookies" hidden>
+  <p><strong>Cookies?</strong> Anonymná analytika<span class="sp-cookie__dlhy"> (Google Analytics), aby sme vedeli, ktoré stránky sú užitočné</span>. Bez súhlasu sa nič neukladá. <a href={url('/ochrana-osobnych-udajov/')}>Viac</a></p>
+  <div class="sp-cookie__tl">
+    <button type="button" class="sp-btn" data-cookie="ano">Povoliť</button>
+    <button type="button" class="sp-cookie__nie" data-cookie="nie">Len nevyhnutné</button>
+  </div>
+</div>
+<script is:inline defer src={`${T}main.js?ver=${v.js}`}></script>
+</body>
+</html>

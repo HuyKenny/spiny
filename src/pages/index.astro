@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages } from '../lib/data';
+import { docHead } from '../lib/head';
+import { platne, suhrn } from '../lib/akcie';
+import { hori, ikona, mriezka, partneriHtml, rychlyStart, tiket, tipDna, tyzdenHtml } from '../lib/render';
+import { lotkyHtml } from '../lib/loterie';
+import { DAYS, TODAY, dm, esc, json, parts, strip } from '../lib/wp';
+import faq from '../data/home-faq.json';
+
+const doc = pages.find((p) => p.path === '/')!;
+const akcie = platne(), n = akcie.filter(hori).length, tip = tipDna(), tyzden = tyzdenHtml();
+const I = 'https://spiny.sk/wp-content/themes/spiny-child/assets/img/';
+const set = (m: string) => `${I}${m}-800.webp 800w, ${I}${m}-1600.webp 1600w`;
+const faqHtml = `<div class="sp-faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a}</div></details>`).join('')}</div><script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) })}</script>`;
+---
+<Base head={docHead(doc)} path="/" body="home">
+<section class="sp-hero">
+  <div class="sp-hero__foto"><img class="" src={`${I}kolotoc-800.webp`} srcset={set('kolotoc')} sizes="100vw" alt="Roztočený kolotoč v noci — svetlá rozmazané pohybom" loading="eager" decoding="async" fetchpriority="high"></div>
+  <div class="sp-obal sp-hero__in">
+    <div class="sp-hero__text">
+      <p class="sp-razitko" aria-label="Dnešný dátum"><span>{DAYS[TODAY.wd - 1]}</span><b>{dm()}</b></p>
+      <h1>Free spiny a bonusy <em>dnes</em><span class="sp-h1-pod">bez hľadania po desiatkach webov</span></h1>
+      <div class="sp-valce" aria-label={`${suhrn.spinov} free spinov v dnešných akciách`}>
+        {[...String(suhrn.spinov)].map((c, i) => <span class="sp-valec" style={`--c:${c};--i:${i}`} aria-hidden="true"><span>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => <i>{x}</i>)}</span></span>)}
+        <span class="sp-valce__pod">free spinov<br>v {suhrn.akcii} akciách</span>
+      </div>
+      <p class="sp-hero__lead">Ráno, na obed aj večer prejdeme promo akcie {suhrn.partnerov} slovenských casín s licenciou ÚRHH a necháme tu len to, čo práve platí. Pri každej akcii vidíš podmienku, hodnotu spinu a dokedy ju stihneš.</p>
+      <div class="sp-hero__akcie">
+        <a class="sp-btn" href="#dnes">Ukáž dnešné akcie <Fragment set:html={ikona('sipka')} /></a>
+        {n > 0 && <span class="sp-hero__hori"><Fragment set:html={ikona('hodiny')} />{n} končí dnes o polnoci</span>}
+      </div>
+      <p class="sp-hero__cas">Naposledy skontrolované {dm(suhrn.import)} o {parts(suhrn.import).time}</p>
+    </div>
+    {tip && <aside class="sp-hero__tip">
+      <p class="sp-rucne">tip dňa<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c14 2 30 9 40 26M44 32l-1-11M44 32l-10-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></p>
+      <Fragment set:html={tiket(tip, 'hero-tip')} />
+    </aside>}
+  </div>
+</section>
+<Fragment set:html={rychlyStart('home-start')} />
+<section class="sp-sekcia" id="dnes">
+  <div class="sp-obal">
+    <div class="sp-hlava"><h2>Akcie, ktoré platia dnes</h2><p>Zoradené tak, aby navrchu bolo to, čo končí najskôr. Klik na casino ťa pošle priamo na registráciu alebo do akcie.</p></div>
+    <Fragment set:html={mriezka(akcie, { miesto: 'home' })} />
+  </div>
+</section>
+{tyzden && <section class="sp-sekcia sp-sekcia--papier">
+  <div class="sp-obal">
+    <div class="sp-hlava"><h2>Čo sa opakuje každý týždeň</h2><p>Niektoré akcie chodia pravidelne v rovnaký deň. Oplatí sa ich mať v kalendári.</p></div>
+    <Fragment set:html={tyzden} />
+  </div>
+</section>}
+<section class="sp-sekcia">
+  <div class="sp-obal">
+    <div class="sp-hlava"><h2>Najprv registrácia, potom denné spiny</h2><p>Denné akcie dostaneš, len keď máš v casine overený účet. Za registráciu ti každé z nich pridá vlastný vstupný bonus.</p></div>
+    <Fragment set:html={partneriHtml('home-partneri')} />
+  </div>
+</section>
+<section class="sp-sekcia sp-sekcia--papier">
+  <div class="sp-obal">
+    <div class="sp-hlava"><h2>Výsledky lotérií TIPOS</h2><p>Posledné žrebovanie každej hry, doplnené hneď po zverejnení. Klikni na hru pre archív a štatistiku čísel.</p></div>
+    <div class="sp-lotky" set:html={lotkyHtml()} />
+  </div>
+</section>
+<section class="sp-sekcia sp-postup">
+  <div class="sp-obal sp-postup__in">
+    <div class="sp-postup__foto"><img class="" src={`${I}ceresne-800.webp`} srcset={set('ceresne')} sizes="(min-width: 900px) 40vw, 100vw" alt="Čerešne rozsypané na tmavom drevenom stole" loading="lazy" decoding="async"></div>
+    <div>
+      <h2>Ako z free spinov niečo mať</h2>
+      <ol class="sp-kroky">
+        <li><b>Over si účet.</b> Slovenské casína pustia bonus až po overení totožnosti. Urob to hneď pri registrácii, inak ti dnešná akcia ujde.</li>
+        <li><b>Pozri podmienku.</b> „Pretoč 80 €" znamená, že musíš prestávkovať 80 € — nie vložiť. Pri každej akcii ju píšeme na prvý pohľad.</li>
+        <li><b>Prepočítaj hodnotu.</b> 40 spinov po 0,10 € je 4 € hry. 12 spinov po 0,50 € je 6 €. Počet spinov sám o sebe neznamená veľa.</li>
+        <li><b>Stráž si čas.</b> Väčšina denných akcií končí o 23:59. Spiny pripísané po termíne sa nerátajú.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="sp-sekcia">
+  <div class="sp-obal sp-obal--uzke">
+    <div class="sp-hlava"><h2>Časté otázky</h2></div>
+    <Fragment set:html={faqHtml} />
+  </div>
+</section>
+</Base>
