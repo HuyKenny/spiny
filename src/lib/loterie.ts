@@ -124,7 +124,7 @@ function rokyHtml(hra: string, a: Zreb[]) {
 		.map(([m, d]) => ({ rok: m[2], z: Object.values(d).filter((z) => z.datum < od).sort((x, y) => (x.datum < y.datum ? 1 : -1)) }))
 		.filter((r) => r.z.length).sort((x, y) => Number(y.rok) - Number(x.rok));
 	return roky.length ? `<div class="spiny-prose" id="roky"><h2>${n} výsledky podľa rokov</h2><p>Staršie žrebovania, ktoré už nie sú v tabuľke vyššie. Rozbaľ rok a nájdi dátum zo svojho tiketu. Celú históriu si môžeš stiahnuť aj ako <a href="${url('/vysledky-loterii/data/')}">CSV tabuľku</a>.</p></div><div class="spiny-faq">`
-		+ roky.map(({ rok, z }) => `<details><summary>${n} výsledky ${rok} (počet žrebovaní: ${z.length})</summary><div>${table(['Dátum', 'Vyžrebované čísla', ...(j ? ['Joker'] : [])], z.map((x) => [lotDmy(x.datum), riadok(x), ...(j ? [esc(x.joker)] : [])]), ' sp-lot__archiv--plny')}</div></details>`).join('') + '</div>' : '';
+		+ roky.map(({ rok, z }) => `<details data-archiv><summary>${n} výsledky ${rok} (počet žrebovaní: ${z.length})</summary><div>${table(['Dátum', 'Vyžrebované čísla', ...(j ? ['Joker'] : [])], z.map((x) => [lotDmy(x.datum), riadok(x), ...(j ? [esc(x.joker)] : [])]), ' sp-lot__archiv--plny')}</div></details>`).join('') + '</div>' : '';
 }
 
 /** Full archive: up to 120 latest draws in detail, then older years. */

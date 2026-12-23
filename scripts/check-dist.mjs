@@ -20,7 +20,7 @@ for (const f of html) {
 	if (!t) E('title', p); if ((h.match(/<h1\b/g) || []).length !== 1) E('h1', p);
 	if (index) { if (can !== H + p) E('canonical', p); if (!smap.has(p)) E('not in sitemap', p); if (titles.has(t)) E('duplicate title', `${p} = ${titles.get(t)}`); titles.set(t, p); if (!/name="description" content="[^"]{40,}"/.test(h)) E('description', p); }
 	else if (smap.has(p)) E('noindex in sitemap', p);
-	for (const m of h.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)) try { JSON.parse(m[1]); } catch { E('json-ld', p); }
+	for (const m of h.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)) try { const j = JSON.parse(m[1]); if (j['@type'] === 'FAQPage' && j.mainEntity.some((q) => /počet žrebovaní/.test(q.name))) E('archive table in FAQ json-ld', p); } catch { E('json-ld', p); }
 	if (/undefined|\[object Object\]|\bNaN\b|\{\{[a-z_]+/.test(text)) E('text', p);
 	if (/%%[A-Z]+%%/.test(h)) E('SPINY_PREVADZKOVATEL missing', p);
 	if (/token=(undefined|"|&)/.test(h)) E('SLOTSLAUNCH_TOKEN missing', p);

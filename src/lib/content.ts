@@ -36,9 +36,9 @@ export const expand = (html: string) => html.replace(/\{\{([a-z0-9_-]+) (\{.*?\}
 	return SC[n](JSON.parse(a));
 });
 
-/** FAQPage JSON-LD from <details><summary> in the text. */
+/** FAQPage JSON-LD from <details><summary> in the text (year tables of the lottery archive are not questions). */
 export function faqSchema(html: string) {
-	const q = [...html.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*([\s\S]*?)<\/details>/gi)]
+	const q = [...html.matchAll(/<details(?! data-archiv)[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*([\s\S]*?)<\/details>/gi)]
 		.map((m) => [strip(m[1]), strip(m[2]).replace(/\s+/g, ' ').trim()]).filter(([a, b]) => a && b);
 	return q.length ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) })}</script>` : '';
 }
