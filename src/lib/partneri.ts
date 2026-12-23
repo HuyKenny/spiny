@@ -33,7 +33,8 @@ export const partneri: Record<string, Partner> = {
             "logo": "logo-gameworldbet.webp", "recenzia": "/casino/gameworldbet/",
             "stranky": ["gameworldbet-promo-kod", "gameworldbet-prihlasenie", "gameworldbet-free-spiny"],
             "free_spiny": "/gameworldbet-free-spiny/",
-            "reg": {"vstupny": "", "spiny": "40 free spinov"},
+            "reg": {"vstupny": "", "spiny": "20 free spinov"},
+            "reg_veta": "<b>20 free spinov</b> za overenie účtu bez vkladu<span>v balíku až 150 FS a poistka prvých 50 €</span>",
             "popis": "Denný bonus a agentské spiny za vklad.",
         },
         "rebuy-stars": {
@@ -49,8 +50,8 @@ export const partneri: Record<string, Partner> = {
             "logo": "logo-kajot-intacto.webp", "recenzia": "/casino/kajot-intacto/",
             "stranky": ["kajot-casino", "kajotwin-casino", "kajot-intacto-free-spiny", "kajot-intacto-promo-kod", "kajot-intacto-prihlasenie", "automaty-zdarma-kajot"],
             "free_spiny": "/kajot-intacto-free-spiny/",
-            "reg": {"vstupny": "7 000 €", "spiny": "50 free spinov"},
-            "reg_veta": "<b>50 free spinov</b> za dokončenie registrácie<span>uvítací balík až 7 000 € + 500 FS</span>",
+            "reg": {"vstupny": "7 000 €", "spiny": "200 free spinov"},
+            "reg_veta": "<b>200 free spinov</b> za dokončenie registrácie<span>uvítací balík až 7 000 € + 500 FS</span>",
             "popis": "Uvítací balík: free spiny od registrácie a vkladové bonusy v 6 misiách.",
         },
         "allwyn": {

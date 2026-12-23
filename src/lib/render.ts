@@ -69,11 +69,11 @@ export function mriezka(list: Akcia[], o: { filtre?: boolean; miesto?: string; l
 
 // Sign-up offers, easiest first (checked texts, not the import): slug, title, note, tag.
 const START = [
+	['kajot-intacto', '200 free spinov za registráciu', 'po dokončení registrácie · v balíku až 500 FS', 'bez vkladu'],
 	['tipsport', '100 free spinov za registráciu', 'bez vkladu · vo vstupnej ponuke až 500 FS', 'bez vkladu'],
 	['eurogold', '30 free spinov bez vkladu', 'po registrácii a overení účtu', 'bez vkladu'],
-	['kajot-intacto', '50 free spinov za registráciu', 'po dokončení registrácie · v balíku až 500 FS', 'bez vkladu'],
+	['gameworldbet', '20 free spinov za overenie účtu', 'bez vkladu · v balíku až 150 FS', 'bez vkladu'],
 	['allwyn', '500 spinov bez rizika', 'po 0,50 € · prehru z nich ti vrátia', 'bez rizika'],
-	['gameworldbet', '40 free spinov za vklad 20 €', 'Welcome Start · pretoč vklad 20 €', 'za vklad'],
 	['go4games', '44 free spinov k vstupnému bonusu', 'vklad od 10 € · bonus až 4 000 €', 'za vklad'],
 	['rebuy-stars', 'Denné spiny za pretočenie', 'vstupný VIP bonus až 5 000 €', 'za pretočenie'],
 ].map(([slug, titul, pozn, tag]) => ({ slug, titul, pozn, tag, nazov: partneri[slug].nazov }));
