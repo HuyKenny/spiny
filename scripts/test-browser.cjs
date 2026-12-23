@@ -30,6 +30,7 @@ let bad = 0; const T = (n, ok, x = '') => { if (!ok) bad++; console.log(ok ? 'ok
 		await c.send('Preload.enable'); await new Promise((r) => setTimeout(r, 1200));
 		T('prerender: own pages only', pre.has('free-spiny-dnes') && !aff.some((k) => pre.has(k)), [...pre].slice(0, 5).join());
 	}
+	t = await fresh('/free-spiny-dnes/'); T('hero lead opens', await t.evaluate(() => { const l = document.querySelector('.sp-hero__lead'), a = l.offsetHeight; document.querySelector('.sp-lead-viac').click(); return l.offsetHeight > a && !document.querySelector('.sp-lead-viac'); }));
 	t = await fresh('/vsetko-alebo-nic/'); T('ticket check shows the win', await t.evaluate(() => { const b = document.querySelector('.sp-overenie'), c = JSON.parse(b.dataset.ziebr)[0].tahy[0].cisla, m = [...Array(22)].map((_, i) => i + 1).filter((n) => !c.includes(n)), v = [...c.slice(0, 3), ...m].slice(0, 11); b.querySelectorAll('input').forEach((i, n) => { i.value = v[n]; }); b.querySelector('form').requestSubmit(); return /zhoda 3 z 11 čísel\. 5\. trieda, výhra 3 €/.test(b.querySelector('.sp-overenie__zoznam li')?.textContent); }));
 	t = await fresh('/free-spiny-dnes/', 1440); T('no horizontal overflow (desktop)', await t.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); t = await fresh('/keno-10/'); T('no horizontal overflow (mobile)', await t.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 	T('expired offers are hidden', await t.evaluate(() => [...document.querySelectorAll('[data-do]')].every((x) => x.dataset.do * 1000 >= Date.now())));

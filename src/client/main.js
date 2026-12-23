@@ -135,13 +135,9 @@
     b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.textContent = o ? 'Menej' : 'Podrobnosti';
   });
 
-  /* Hero lead: skrátený text na mobile s „Viac“ */
-  document.querySelectorAll('.sp-hero__lead').forEach(function (l) {
-    if (l.textContent.length < 170) return;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'sp-lead-viac'; b.textContent = 'Viac';
-    b.addEventListener('click', function () { l.classList.add('is-open'); b.remove(); });
-    l.classList.add('is-kratky'); l.insertAdjacentElement('afterend', b);
-    b.addEventListener('click', function () { l.classList.add('is-open'); });
+  /* Hero lead: skrátený text na mobile s „Viac“ (triedu aj tlačidlo dáva zostavenie webu, aby stránka neposkočila) */
+  document.querySelectorAll('.sp-lead-viac').forEach(function (b) {
+    b.addEventListener('click', function () { b.previousElementSibling.classList.add('is-open'); b.remove(); });
   });
 
   /* Cookie lišta: voľba v localStorage (sp_cookie = ano|nie), Consent Mode aktualizujeme hneď. */

@@ -12,6 +12,10 @@ const tokens = (sel) => {
 	return s.match(/[A-Za-z_][\w-]*/g) || [];
 };
 
+// Long hero lead: two lines + "Viac" on phones. Done here, not in main.js, so the page does not jump after it is drawn.
+const lead = (h) => h.replace(/<(p|div) class="sp-hero__lead">([\s\S]*?)<\/\1>/g, (m, t, x) => (x.replace(/<[^>]+>/g, '').replace(/&#?\w+;/g, '_').length < 170 ? m
+	: `<${t} class="sp-hero__lead is-kratky">${x}</${t}><button type="button" class="sp-lead-viac">Viac</button>`));
+
 export function inlineCss(dist = 'dist') {
 	const root = postcss.parse(readFileSync(dist + T + 'main.css', 'utf8').replaceAll('url(fonts/', `url(${T}fonts/`));
 	const js = words(readFileSync(dist + T + 'main.js', 'utf8')), need = new Map();
@@ -19,7 +23,7 @@ export function inlineCss(dist = 'dist') {
 	let pages = 0, bytes = 0;
 	for (const d of readdirSync(dist, { recursive: true, withFileTypes: true })) {
 		if (!d.isFile() || !d.name.endsWith('.html')) continue;
-		const f = `${d.parentPath}/${d.name}`, h = readFileSync(f, 'utf8');
+		const f = `${d.parentPath}/${d.name}`, h = lead(readFileSync(f, 'utf8'));
 		if (!LINK.test(h)) continue;
 		const w = words(h), has = (t) => w.has(t) || js.has(t);
 		const pick = (node) => {

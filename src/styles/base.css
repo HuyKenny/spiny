@@ -16,8 +16,8 @@
   --tien: 4px 4px 0 var(--ink);
   --tien-maly: 2px 2px 0 var(--ink);
   --r: 14px;
-  --font-h: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
-  --font-t: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-h: 'Bricolage Grotesque', 'Bricolage zaloha A', 'Bricolage zaloha R', 'Arial Black', system-ui, sans-serif;
+  --font-t: 'Figtree', 'Figtree zaloha A', 'Figtree zaloha R', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --obal: 1200px;
 }
 *, *::before, *::after { box-sizing: border-box; }

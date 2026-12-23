@@ -425,6 +425,7 @@
   .sp-hero__lead.is-kratky:not(.is-open) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; }
   .sp-hero__lead { font-size: .95rem; }
   .sp-hero__lead { position: relative; }
+  @media (scripting: none) { .sp-hero__lead.is-kratky:not(.is-open) { -webkit-line-clamp: none; } }
   .sp-lead-viac { display: block; background: none; border: 0; padding: 4px 0 0; font: inherit; font-weight: 700; color: var(--citron); text-decoration: underline; }
   .sp-hero__cas { display: none; }
   .sp-hero__akcie .sp-btn { display: none; }
