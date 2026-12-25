@@ -1,13 +1,13 @@
 {
  "stav": {
-  "cas_ts": 1798153507,
-  "zdroj_pocet": 48,
-  "prijate": 36,
-  "nove": 11,
-  "upravene": 25,
-  "ukoncene": 6,
+  "cas_ts": 1798158007,
+  "zdroj_pocet": 50,
+  "prijate": 37,
+  "nove": 1,
+  "upravene": 36,
+  "ukoncene": 0,
   "varovanie": "",
-  "platne": 33
+  "platne": 34
  },
  "tyzden": {
   "pondelok": [
@@ -238,23 +238,6 @@
    "strana": "/doxxbet-casino/"
   },
   {
-   "hash": "ade14e18b7af7079",
-   "partner": "doublestar",
-   "suma": "10",
-   "typ": "FREE SPINOV",
-   "nazov": "Double Vianoce",
-   "druh": "akcia",
-   "podmienky": "Vlož 10€, petoč 10€ → 10 FS",
-   "hodnota_spinu": "0,10€",
-   "detaily": {},
-   "plati_do_text": "24.12. (23:59)",
-   "plati_do_ts": 1798153199,
-   "opakovanie": "",
-   "hodnotenie": 5.0,
-   "casino": "DoubleStar",
-   "strana": "/doublestar-casino/"
-  },
-  {
    "hash": "557d28cd06183797",
    "partner": "nike",
    "suma": "50",
@@ -331,7 +314,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -355,7 +338,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -397,7 +380,7 @@
    "opakovanie": "pondelok",
    "stav": "aktivna",
    "first_seen": 1797894307,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -416,7 +399,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797812407,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -454,7 +437,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797807910,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -492,7 +475,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797586208,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -516,7 +499,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797586208,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -535,7 +518,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797586208,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -554,7 +537,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797586208,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -579,7 +562,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -787,7 +770,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797807910,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -806,7 +789,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797807910,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -825,7 +808,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797807910,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -844,7 +827,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797807910,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -863,7 +846,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797807910,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -882,7 +865,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797807910,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -1209,7 +1192,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -1605,7 +1588,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1796290208,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -3173,13 +3156,13 @@
    "hodnota_spinu": "0,20€",
    "detaily": {},
    "plati_do_text": "Každý Pia - Ne (23:59)",
-   "plati_do_ts": 1795388399,
+   "plati_do_ts": 1798412399,
    "plati_od_ts": null,
    "opakovanie": "vikend",
-   "stav": "skoncila",
-   "first_seen": 1795220406,
-   "last_seen": 1795372209,
-   "skoncila": 1795388707
+   "stav": "aktivna",
+   "first_seen": 1798158007,
+   "last_seen": 1798158007,
+   "skoncila": null
   },
   {
    "hash": "23da34a25bf5cdc2",
@@ -4377,7 +4360,7 @@
    "opakovanie": "piatok",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4488,7 +4471,7 @@
    "opakovanie": "piatok",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4672,7 +4655,7 @@
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1792495733,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4691,7 +4674,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4710,7 +4693,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4748,7 +4731,7 @@
    "opakovanie": "piatok",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4849,7 +4832,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4912,7 +4895,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797807910,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4954,7 +4937,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1793319607,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -4978,7 +4961,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797203107,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -5022,7 +5005,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -5047,7 +5030,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -5066,7 +5049,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -5085,7 +5068,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -5104,7 +5087,7 @@
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -5123,7 +5106,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -5142,7 +5125,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
@@ -5161,7 +5144,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798153507,
+   "last_seen": 1798158007,
    "skoncila": null
   },
   {
