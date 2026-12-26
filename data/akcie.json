@@ -1,13 +1,13 @@
 {
  "stav": {
-  "cas_ts": 1798309808,
+  "cas_ts": 1798326306,
   "zdroj_pocet": 39,
-  "prijate": 27,
-  "nove": 0,
-  "upravene": 27,
-  "ukoncene": 0,
+  "prijate": 26,
+  "nove": 2,
+  "upravene": 24,
+  "ukoncene": 3,
   "varovanie": "",
-  "platne": 25
+  "platne": 24
  },
  "tyzden": {
   "pondelok": [
@@ -119,17 +119,17 @@
  ],
  "ostatne": [
   {
-   "hash": "0bcac55db5430bc0",
+   "hash": "9655dc9800b64a79",
    "partner": "etipos",
-   "suma": "30",
+   "suma": "15",
    "typ": "FREE SPINOV",
    "nazov": "Bonusy troch kráľov",
    "druh": "akcia",
-   "podmienky": "Pretoć 30€ → 30 FS",
+   "podmienky": "Vlož 10€ s pronmo kódom vianoce → 15 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "26.12. (23:59)",
-   "plati_do_ts": 1798325999,
+   "plati_do_text": "27.12. (23:59)",
+   "plati_do_ts": 1798412399,
    "opakovanie": "",
    "hodnotenie": 5.0,
    "casino": "eTIPOS",
@@ -255,17 +255,34 @@
    "strana": "/doxxbet-casino/"
   },
   {
+   "hash": "ade14e18b7af7079",
+   "partner": "doublestar",
+   "suma": "10",
+   "typ": "FREE SPINOV",
+   "nazov": "Double Vianoce",
+   "druh": "akcia",
+   "podmienky": "Pretoč 10€ → 10 FS",
+   "hodnota_spinu": "0,06€",
+   "detaily": {},
+   "plati_do_text": "27.12. (23:59)",
+   "plati_do_ts": 1798412399,
+   "opakovanie": "",
+   "hodnotenie": 5.0,
+   "casino": "DoubleStar",
+   "strana": "/doublestar-casino/"
+  },
+  {
    "hash": "c940e48875406c96",
    "partner": "doublestar",
    "suma": "20",
    "typ": "FREE SPINOV",
    "nazov": "Double Vianoce",
    "druh": "akcia",
-   "podmienky": "Pretoč 70€ → 20 FS",
-   "hodnota_spinu": "0,12€",
+   "podmienky": "Pretoč 250€ → 20 FS",
+   "hodnota_spinu": "0,20€",
    "detaily": {},
-   "plati_do_text": "26.12. (23:59)",
-   "plati_do_ts": 1798325999,
+   "plati_do_text": "27.12. (23:59)",
+   "plati_do_ts": 1798412399,
    "opakovanie": "",
    "hodnotenie": 5.0,
    "casino": "DoubleStar",
@@ -319,7 +336,7 @@
    "plati_do_ts": 1798412159,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798309808
+   "last_seen": 1798326306
   },
   {
    "hash": "53eaeec4f44c2770",
@@ -335,10 +352,10 @@
    "plati_do_text": "Každú sobotu",
    "opakovanie": "sobota",
    "detaily": {},
-   "plati_do_ts": 1798325999,
+   "plati_do_ts": 1798930799,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798309808
+   "last_seen": 1798326306
   },
   {
    "hash": "0a7bf768f487124b",
@@ -375,7 +392,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -399,7 +416,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -441,7 +458,7 @@
    "opakovanie": "pondelok",
    "stav": "aktivna",
    "first_seen": 1797894307,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -454,13 +471,13 @@
    "podmienky": "Pretoč 7€ na Play'n GO hrách → 15 FS",
    "hodnota_spinu": "0,04€",
    "detaily": {},
-   "plati_do_text": "26.12. (23:59)",
-   "plati_do_ts": 1798325999,
+   "plati_do_text": "27.12. (23:59)",
+   "plati_do_ts": 1798412399,
    "plati_od_ts": null,
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797812407,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -536,7 +553,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797586208,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -558,10 +575,10 @@
    "plati_do_ts": 1798325940,
    "plati_od_ts": 1797980460,
    "opakovanie": "",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1797586208,
    "last_seen": 1798309808,
-   "skoncila": null
+   "skoncila": 1798326306
   },
   {
    "hash": "6f819c10d68c4a37",
@@ -1649,7 +1666,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1796290208,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -1792,10 +1809,10 @@
    "plati_do_ts": 1798325999,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798244406,
    "last_seen": 1798309808,
-   "skoncila": null
+   "skoncila": 1798326306
   },
   {
    "hash": "8829bc6e08f2d8d7",
@@ -1823,17 +1840,17 @@
    "typ": "FREE SPINOV",
    "nazov": "Adventný kalendár",
    "druh": "akcia",
-   "podmienky": "Pretoč 20€ → 10 FS",
+   "podmienky": "Ak si za posledných 30 dní pretočil aspoň 20€ → 10 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "21.12. (23:59)",
-   "plati_do_ts": 1797893999,
+   "plati_do_text": "27.12. (23:59)",
+   "plati_do_ts": 1798412399,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1797812407,
-   "last_seen": 1797894307,
-   "skoncila": 1797898807
+   "stav": "aktivna",
+   "first_seen": 1798326306,
+   "last_seen": 1798326306,
+   "skoncila": null
   },
   {
    "hash": "79e1e7680bd02b42",
@@ -3222,7 +3239,7 @@
    "opakovanie": "vikend",
    "stav": "aktivna",
    "first_seen": 1798158007,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -4032,12 +4049,12 @@
    "hodnota_spinu": "0,10€",
    "detaily": {},
    "plati_do_text": "Každú sobotu",
-   "plati_do_ts": 1798325999,
+   "plati_do_ts": 1798930799,
    "plati_od_ts": null,
    "opakovanie": "sobota",
    "stav": "aktivna",
    "first_seen": 1798244406,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -4629,12 +4646,12 @@
     "prvé miesto": "200€"
    },
    "plati_do_text": "Každý deň (00:00 - 23:59)",
-   "plati_do_ts": 1798325999,
+   "plati_do_ts": 1798412399,
    "plati_od_ts": null,
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1792495733,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -4653,7 +4670,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -4672,7 +4689,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -4891,13 +4908,13 @@
     "odmenených hráčov": "3 hráčov",
     "prvé miesto": "50 x 0,20€ free spiny"
    },
-   "plati_do_text": "26.12. (23:59)",
-   "plati_do_ts": 1798325999,
+   "plati_do_text": "2.1. (23:59)",
+   "plati_do_ts": 1798930799,
    "plati_od_ts": null,
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1793319607,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -4921,7 +4938,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797203107,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -4935,13 +4952,13 @@
    "hodnota_spinu": "",
    "detaily": {},
    "plati_do_text": "Každú nedeľu (23:59)",
-   "plati_do_ts": 1797807599,
+   "plati_do_ts": 1798412399,
    "plati_od_ts": null,
    "opakovanie": "nedeľa",
-   "stav": "skoncila",
-   "first_seen": 1797721507,
-   "last_seen": 1797791410,
-   "skoncila": 1797807910
+   "stav": "aktivna",
+   "first_seen": 1798326306,
+   "last_seen": 1798326306,
+   "skoncila": null
   },
   {
    "hash": "f3c8e22e2a76cd88",
@@ -4965,7 +4982,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -4990,7 +5007,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -5009,7 +5026,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -5028,7 +5045,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -5042,12 +5059,12 @@
    "hodnota_spinu": "0,10€",
    "detaily": {},
    "plati_do_text": "Každý deň",
-   "plati_do_ts": 1798325999,
+   "plati_do_ts": 1798412399,
    "plati_od_ts": null,
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -5066,7 +5083,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -5085,7 +5102,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -5095,16 +5112,16 @@
    "typ": "FREE SPINOV",
    "nazov": "Denný bonus EXTRA",
    "druh": "akcia",
-   "podmienky": "Pretoč 200€ na eGaming → 70 FS",
+   "podmienky": "Pretoč 200€ na SYNOT Games → 70 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "26.12. (23:59)",
-   "plati_do_ts": 1798325999,
+   "plati_do_text": "27.12. (23:59)",
+   "plati_do_ts": 1798412399,
    "plati_od_ts": null,
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -5114,16 +5131,16 @@
    "typ": "FREE SPINOV",
    "nazov": "Denný bonus – za pretočenie",
    "druh": "akcia",
-   "podmienky": "Pretoč 80€ na eGaming → 40 FS",
+   "podmienky": "Pretoč 80€ na SYNOT Games → 40 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "26.12. (23:59)",
-   "plati_do_ts": 1798325999,
+   "plati_do_text": "27.12. (23:59)",
+   "plati_do_ts": 1798412399,
    "plati_od_ts": null,
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798239907,
-   "last_seen": 1798309808,
+   "last_seen": 1798326306,
    "skoncila": null
   },
   {
@@ -5140,10 +5157,10 @@
    "plati_do_ts": 1798325999,
    "plati_od_ts": null,
    "opakovanie": "sobota",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798239907,
    "last_seen": 1798309808,
-   "skoncila": null
+   "skoncila": 1798326306
   }
  ]
 }
