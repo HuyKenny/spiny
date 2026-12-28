@@ -1,13 +1,13 @@
 {
  "stav": {
-  "cas_ts": 1798482607,
-  "zdroj_pocet": 43,
-  "prijate": 28,
-  "nove": 0,
-  "upravene": 28,
-  "ukoncene": 0,
+  "cas_ts": 1798499107,
+  "zdroj_pocet": 42,
+  "prijate": 27,
+  "nove": 3,
+  "upravene": 24,
+  "ukoncene": 4,
   "varovanie": "",
-  "platne": 26
+  "platne": 24
  },
  "tyzden": {
   "pondelok": [
@@ -129,24 +129,24 @@
    "hodnota_spinu": "0,04€",
    "detaily": {},
    "plati_do_text": "Každý pondelok (00:45 - 23:59)",
-   "plati_do_ts": 1798498799,
+   "plati_do_ts": 1799103599,
    "opakovanie": "pondelok",
    "hodnotenie": 5.0,
    "casino": "eTIPOS",
    "strana": "/etipos-casino/"
   },
   {
-   "hash": "4a17a9f145b3bb24",
+   "hash": "1f154a8d9497c35a",
    "partner": "nike",
-   "suma": "50",
+   "suma": "40",
    "typ": "FREE SPINOV",
    "nazov": "Štedrý december",
    "druh": "akcia",
-   "podmienky": "Pretoč 50€ na 0,20€ → 50 FS",
+   "podmienky": "Pretoč 60€ na 0,20€ → 40 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "28.12. (23:59)",
-   "plati_do_ts": 1798498799,
+   "plati_do_text": "29.12. (23:59)",
+   "plati_do_ts": 1798585199,
    "opakovanie": "",
    "hodnotenie": 5.0,
    "casino": "Niké",
@@ -272,21 +272,21 @@
    "strana": "/doxxbet-casino/"
   },
   {
-   "hash": "61c106160df23b9a",
-   "partner": "doxxbet",
-   "suma": "20",
+   "hash": "bb8eb0a827c6bb0f",
+   "partner": "nike",
+   "suma": "40",
    "typ": "FREE SPINOV",
-   "nazov": "Pondelková nabíjačka",
+   "nazov": "Utorkový bonus",
    "druh": "akcia",
-   "podmienky": "Vlož 50€ → 20 FS.",
-   "hodnota_spinu": "0,05 €",
+   "podmienky": "Vlož 30€, podaj tiket za 30€, kurz min. 1.80",
+   "hodnota_spinu": "",
    "detaily": {},
-   "plati_do_text": "Každý pondelok",
-   "plati_do_ts": 1798498799,
-   "opakovanie": "pondelok",
+   "plati_do_text": "Každý utorok",
+   "plati_do_ts": 1798585199,
+   "opakovanie": "utorok",
    "hodnotenie": 5.0,
-   "casino": "DOXXbet",
-   "strana": "/doxxbet-casino/"
+   "casino": "Niké",
+   "strana": "/nike-casino/"
   },
   {
    "hash": "8c32fabd8e5f19a9",
@@ -314,6 +314,29 @@
  ],
  "akcie": [
   {
+   "hash": "20bb068dbc5d865f",
+   "first_seen": 1798499107,
+   "skoncila": null,
+   "partner": "allwyn",
+   "suma": "10",
+   "typ": "FREE SPINOV",
+   "nazov": "Pondelkové free spiny",
+   "druh": "akcia",
+   "podmienky": "Stačí sa prihlásiť do overeného účtu, spiny sa pripíšu automaticky",
+   "hodnota_spinu": "0,20 €",
+   "plati_do_text": "Každý pondelok",
+   "opakovanie": "pondelok",
+   "detaily": {
+    "hra": "Winner Miner (Adell), na využitie 24 hodín",
+    "overenie": "účet dokončený najneskôr deň pred akciou",
+    "odkaz": "/allwyn-pondelok"
+   },
+   "plati_do_ts": 1799103599,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798499107
+  },
+  {
    "hash": "ecf1caea6636e5c3",
    "first_seen": 1798412708,
    "skoncila": null,
@@ -330,7 +353,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798482607
+   "last_seen": 1798499107
   },
   {
    "hash": "65f5ebb69454c044",
@@ -349,7 +372,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798482607
+   "last_seen": 1798499107
   },
   {
    "hash": "19a42e590e6441d8",
@@ -368,7 +391,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798482607
+   "last_seen": 1798499107
   },
   {
    "hash": "6bde8f9a3b1c47de",
@@ -387,7 +410,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798482607
+   "last_seen": 1798499107
   },
   {
    "hash": "c613b0e27e82f307",
@@ -406,7 +429,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798482607
+   "last_seen": 1798499107
   },
   {
    "hash": "63772ac239fe105d",
@@ -425,7 +448,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798482607
+   "last_seen": 1798499107
   },
   {
    "hash": "61e0945501aef926",
@@ -444,7 +467,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798482607
+   "last_seen": 1798499107
   },
   {
    "hash": "054d2be3bc875e16",
@@ -544,7 +567,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -568,7 +591,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -608,10 +631,10 @@
    "plati_do_ts": 1798498799,
    "plati_od_ts": null,
    "opakovanie": "pondelok",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1797894307,
    "last_seen": 1798482607,
-   "skoncila": null
+   "skoncila": 1798499107
   },
   {
    "hash": "a12bfce7282c5f8f",
@@ -1422,7 +1445,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798412708,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -1818,7 +1841,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1796290208,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -3009,10 +3032,10 @@
    "plati_do_ts": 1798498799,
    "plati_od_ts": null,
    "opakovanie": "pondelok",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798412708,
    "last_seen": 1798482607,
-   "skoncila": null
+   "skoncila": 1798499107
   },
   {
    "hash": "55336427f4519153",
@@ -3524,12 +3547,12 @@
    "hodnota_spinu": "0,20€",
    "detaily": {},
    "plati_do_text": "Každý pondelok (23:59)",
-   "plati_do_ts": 1798498799,
+   "plati_do_ts": 1799103599,
    "plati_od_ts": null,
    "opakovanie": "pondelok",
    "stav": "aktivna",
    "first_seen": 1798412708,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -4230,12 +4253,12 @@
    "hodnota_spinu": "0,10€",
    "detaily": {},
    "plati_do_text": "Každý pondelok (23:59)",
-   "plati_do_ts": 1798498799,
+   "plati_do_ts": 1799103599,
    "plati_od_ts": null,
    "opakovanie": "pondelok",
    "stav": "aktivna",
    "first_seen": 1798412708,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -4387,10 +4410,10 @@
    "plati_do_ts": 1798498799,
    "plati_od_ts": null,
    "opakovanie": "pondelok",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798412708,
    "last_seen": 1798482607,
-   "skoncila": null
+   "skoncila": 1798499107
   },
   {
    "hash": "eb81fe6a13ce757e",
@@ -4697,12 +4720,12 @@
     "prvé miesto": "200€"
    },
    "plati_do_text": "Každý deň (00:00 - 23:59)",
-   "plati_do_ts": 1798498799,
+   "plati_do_ts": 1798585199,
    "plati_od_ts": null,
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1792495733,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -4721,7 +4744,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -4740,7 +4763,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -4851,17 +4874,17 @@
    "typ": "FREE SPINOV",
    "nazov": "Denný bonus – za pretočenie",
    "druh": "akcia",
-   "podmienky": "Pretoč 60€ na Joker Strong → 30 FS",
+   "podmienky": "Pretoč 60€ na Tech4Bet a Adell → 30 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "25.12. (23:59)",
-   "plati_do_ts": 1798239599,
+   "plati_do_text": "29.12. (23:59)",
+   "plati_do_ts": 1798585199,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1798153507,
-   "last_seen": 1798223408,
-   "skoncila": 1798239907
+   "stav": "aktivna",
+   "first_seen": 1798499107,
+   "last_seen": 1798499107,
+   "skoncila": null
   },
   {
    "hash": "2772f184dd228d5e",
@@ -4874,13 +4897,13 @@
    "hodnota_spinu": "0,50€",
    "detaily": {},
    "plati_do_text": "Každý utorok (23:59)",
-   "plati_do_ts": 1797980399,
+   "plati_do_ts": 1798585199,
    "plati_od_ts": null,
    "opakovanie": "utorok",
-   "stav": "skoncila",
-   "first_seen": 1797898807,
-   "last_seen": 1797964208,
-   "skoncila": 1797980708
+   "stav": "aktivna",
+   "first_seen": 1798499107,
+   "last_seen": 1798499107,
+   "skoncila": null
   },
   {
    "hash": "ce0a7feeeaca53c4",
@@ -4904,7 +4927,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798412708,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -4923,7 +4946,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798412708,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -4965,7 +4988,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1793319607,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -4989,7 +5012,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797203107,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -5110,12 +5133,12 @@
    "hodnota_spinu": "0,10€",
    "detaily": {},
    "plati_do_text": "Každý deň",
-   "plati_do_ts": 1798498799,
+   "plati_do_ts": 1798585199,
    "plati_od_ts": null,
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -5134,7 +5157,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -5153,7 +5176,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -5163,16 +5186,16 @@
    "typ": "FREE SPINOV",
    "nazov": "Denný bonus EXTRA",
    "druh": "akcia",
-   "podmienky": "Pretoč 200€ na Pragmatic Play a Kajot → 70 FS",
+   "podmienky": "Pretoč 200€ na Tech4Bet a Adell → 70 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "28.12. (23:59)",
-   "plati_do_ts": 1798498799,
+   "plati_do_text": "29.12. (23:59)",
+   "plati_do_ts": 1798585199,
    "plati_od_ts": null,
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798482607,
+   "last_seen": 1798499107,
    "skoncila": null
   },
   {
@@ -5189,10 +5212,10 @@
    "plati_do_ts": 1798498799,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798239907,
    "last_seen": 1798482607,
-   "skoncila": null
+   "skoncila": 1798499107
   },
   {
    "hash": "55d72969fe8e5635",
