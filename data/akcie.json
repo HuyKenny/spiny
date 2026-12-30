@@ -1,13 +1,13 @@
 {
  "stav": {
-  "cas_ts": 1798585507,
-  "zdroj_pocet": 41,
-  "prijate": 27,
-  "nove": 4,
-  "upravene": 23,
-  "ukoncene": 4,
+  "cas_ts": 1798590008,
+  "zdroj_pocet": 42,
+  "prijate": 28,
+  "nove": 3,
+  "upravene": 25,
+  "ukoncene": 2,
   "varovanie": "",
-  "platne": 24
+  "platne": 26
  },
  "tyzden": {
   "pondelok": [
@@ -289,34 +289,17 @@
    "strana": "/doxxbet-casino/"
   },
   {
-   "hash": "c940e48875406c96",
-   "partner": "doublestar",
-   "suma": "20",
-   "typ": "FREE SPINOV",
-   "nazov": "Double Vianoce",
-   "druh": "akcia",
-   "podmienky": "Pretoč 70€ → 20 FS",
-   "hodnota_spinu": "0,06€",
-   "detaily": {},
-   "plati_do_text": "29.12. (23:59)",
-   "plati_do_ts": 1798585199,
-   "opakovanie": "",
-   "hodnotenie": 5.0,
-   "casino": "DoubleStar",
-   "strana": "/doublestar-casino/"
-  },
-  {
    "hash": "ade14e18b7af7079",
    "partner": "doublestar",
    "suma": "10",
    "typ": "FREE SPINOV",
    "nazov": "Double Vianoce",
    "druh": "akcia",
-   "podmienky": "Pretoč 120€ → 10 FS",
-   "hodnota_spinu": "0,20€",
+   "podmienky": "Vlož 10€, pretoč 10€ → 10 FS",
+   "hodnota_spinu": "0,06€",
    "detaily": {},
-   "plati_do_text": "29.12. (23:59)",
-   "plati_do_ts": 1798585199,
+   "plati_do_text": "30.12. (23:59)",
+   "plati_do_ts": 1798671599,
    "opakovanie": "",
    "hodnotenie": 5.0,
    "casino": "DoubleStar",
@@ -348,6 +331,69 @@
  ],
  "akcie": [
   {
+   "hash": "2e4d62a6ed84a928",
+   "first_seen": 1798590008,
+   "skoncila": null,
+   "partner": "go4games",
+   "suma": "1 200€",
+   "typ": "DOTÁCIA",
+   "nazov": "Silvestrovský turnaj",
+   "druh": "turnaj",
+   "podmienky": "1,00€ na zatočenie",
+   "hodnota_spinu": "",
+   "plati_do_text": "31.12. (23:59)",
+   "opakovanie": "",
+   "detaily": {
+    "dotácia turnaja": "1 200€ kredit",
+    "minimálna stávka": "1,00€ na zatočenie",
+    "hry do turnaja": "Vybrané hry",
+    "odmenených hráčov": "10 hráčov",
+    "prvé miesto": "320€"
+   },
+   "plati_do_ts": 1798757999,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798590008
+  },
+  {
+   "hash": "cdaba65ec4948c9f",
+   "first_seen": 1798590008,
+   "skoncila": null,
+   "partner": "tipsport",
+   "suma": "45",
+   "typ": "FREE SPINOV",
+   "nazov": "Adventný kalendár",
+   "druh": "akcia",
+   "podmienky": "Vlož 8€, pretoč 35€ → 45 FS",
+   "hodnota_spinu": "0,10€",
+   "plati_do_text": "30.12. (23:59)",
+   "opakovanie": "",
+   "detaily": {},
+   "plati_do_ts": 1798671599,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798590008
+  },
+  {
+   "hash": "21173c03ab308209",
+   "first_seen": 1798590008,
+   "skoncila": null,
+   "partner": "kajot-intacto",
+   "suma": "66",
+   "typ": "FREE SPINOV",
+   "nazov": "Denný VIP bonus – za pretočenie",
+   "druh": "akcia",
+   "podmienky": "Pretoč 525€ → 66 FS",
+   "hodnota_spinu": "0,30€",
+   "plati_do_text": "Každú stredu",
+   "opakovanie": "streda",
+   "detaily": {},
+   "plati_do_ts": 1798671599,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798590008
+  },
+  {
    "hash": "f9a2025e18ceb1ab",
    "first_seen": 1798585507,
    "skoncila": null,
@@ -370,7 +416,7 @@
    "plati_do_ts": 1798757999,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "20bb068dbc5d865f",
@@ -393,7 +439,7 @@
    "plati_do_ts": 1799103599,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "ecf1caea6636e5c3",
@@ -412,7 +458,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "65f5ebb69454c044",
@@ -431,7 +477,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "19a42e590e6441d8",
@@ -450,7 +496,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "6bde8f9a3b1c47de",
@@ -469,7 +515,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "c613b0e27e82f307",
@@ -488,7 +534,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "63772ac239fe105d",
@@ -507,7 +553,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "61e0945501aef926",
@@ -526,7 +572,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798585507
+   "last_seen": 1798590008
   },
   {
    "hash": "054d2be3bc875e16",
@@ -626,7 +672,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -650,7 +696,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -1502,10 +1548,10 @@
    "plati_do_ts": 1798585199,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798412708,
    "last_seen": 1798585507,
-   "skoncila": null
+   "skoncila": 1798590008
   },
   {
    "hash": "4831d2c25d20686b",
@@ -1900,7 +1946,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1796290208,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -3630,7 +3676,7 @@
    "opakovanie": "streda",
    "stav": "aktivna",
    "first_seen": 1798585507,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -4054,25 +4100,6 @@
    "first_seen": 1793319607,
    "last_seen": 1793747105,
    "skoncila": 1793751607
-  },
-  {
-   "hash": "e0a6d90729fc5a44",
-   "partner": "tipsport",
-   "suma": "40",
-   "typ": "FREE SPINOV",
-   "nazov": "81 Western Outlaws",
-   "druh": "akcia",
-   "podmienky": "Pretoč 80€ → 40 FS",
-   "hodnota_spinu": "0,10€",
-   "detaily": {},
-   "plati_do_text": "30.10. (23:59)",
-   "plati_do_ts": 1793401199,
-   "plati_od_ts": null,
-   "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1793319607,
-   "last_seen": 1793401505,
-   "skoncila": 1793406008
   },
   {
    "hash": "7241a0d5844b7872",
@@ -4658,7 +4685,7 @@
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1792495733,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -4677,7 +4704,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -4696,7 +4723,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -4776,10 +4803,10 @@
    "plati_do_ts": 1798757999,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798585507,
    "last_seen": 1798585507,
-   "skoncila": null
+   "skoncila": 1798590008
   },
   {
    "hash": "ecbf72ddaf3f9dd3",
@@ -4797,7 +4824,7 @@
    "opakovanie": "streda",
    "stav": "aktivna",
    "first_seen": 1798585507,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -4816,7 +4843,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798499107,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -4879,7 +4906,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798412708,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -4921,7 +4948,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1793319607,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -4945,7 +4972,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797203107,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -5071,7 +5098,7 @@
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -5090,7 +5117,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -5109,7 +5136,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
@@ -5128,7 +5155,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798153507,
-   "last_seen": 1798585507,
+   "last_seen": 1798590008,
    "skoncila": null
   },
   {
