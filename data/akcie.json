@@ -1,11 +1,11 @@
 {
  "stav": {
-  "cas_ts": 1798731007,
+  "cas_ts": 1798741807,
   "zdroj_pocet": 42,
   "prijate": 30,
-  "nove": 2,
-  "upravene": 28,
-  "ukoncene": 1,
+  "nove": 0,
+  "upravene": 30,
+  "ukoncene": 0,
   "varovanie": "",
   "platne": 26
  },
@@ -284,7 +284,7 @@
    "plati_do_ts": 1799621940,
    "plati_od_ts": 1799449200,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "ac0b4458cf9b8242",
@@ -308,7 +308,7 @@
    "plati_do_ts": 1799535540,
    "plati_od_ts": 1799190060,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "ad82f09868fa9583",
@@ -327,7 +327,7 @@
    "plati_do_ts": 1924988340,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "e6462968d7e10aa7",
@@ -346,7 +346,7 @@
    "plati_do_ts": 1924988340,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "a719346317e38c8d",
@@ -365,7 +365,7 @@
    "plati_do_ts": 1924988340,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "2e4d62a6ed84a928",
@@ -390,7 +390,7 @@
    "plati_do_ts": 1798757999,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "cdaba65ec4948c9f",
@@ -453,7 +453,7 @@
    "plati_do_ts": 1798757999,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "20bb068dbc5d865f",
@@ -476,7 +476,7 @@
    "plati_do_ts": 1799103599,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "ecf1caea6636e5c3",
@@ -495,7 +495,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "65f5ebb69454c044",
@@ -514,7 +514,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "19a42e590e6441d8",
@@ -533,7 +533,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "6bde8f9a3b1c47de",
@@ -552,7 +552,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "c613b0e27e82f307",
@@ -571,7 +571,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "63772ac239fe105d",
@@ -590,7 +590,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "61e0945501aef926",
@@ -609,7 +609,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "054d2be3bc875e16",
@@ -672,7 +672,7 @@
    "plati_do_ts": 1798757999,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798731007
+   "last_seen": 1798741807
   },
   {
    "hash": "0a7bf768f487124b",
@@ -709,7 +709,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -733,7 +733,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -2046,7 +2046,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798698607,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -4616,7 +4616,7 @@
    "opakovanie": "štvrtok",
    "stav": "aktivna",
    "first_seen": 1798698607,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -4660,7 +4660,7 @@
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1792495733,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -4698,7 +4698,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -4736,7 +4736,7 @@
    "opakovanie": "štvrtok",
    "stav": "aktivna",
    "first_seen": 1798698607,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -4755,7 +4755,7 @@
    "opakovanie": "štvrtok",
    "stav": "aktivna",
    "first_seen": 1798698607,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -4881,7 +4881,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798412708,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -4923,7 +4923,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1793319607,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -4947,7 +4947,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797203107,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -5073,7 +5073,7 @@
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -5092,7 +5092,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
@@ -5111,7 +5111,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798731007,
+   "last_seen": 1798741807,
    "skoncila": null
   },
   {
