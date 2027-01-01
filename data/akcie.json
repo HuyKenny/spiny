@@ -1,13 +1,13 @@
 {
  "stav": {
-  "cas_ts": 1798758305,
-  "zdroj_pocet": 42,
-  "prijate": 30,
-  "nove": 0,
-  "upravene": 30,
-  "ukoncene": 0,
+  "cas_ts": 1798762805,
+  "zdroj_pocet": 49,
+  "prijate": 34,
+  "nove": 11,
+  "upravene": 23,
+  "ukoncene": 7,
   "varovanie": "",
-  "platne": 27
+  "platne": 31
  },
  "tyzden": {
   "pondelok": [
@@ -104,17 +104,34 @@
  ],
  "ostatne": [
   {
-   "hash": "f3f636c9c1845ee1",
+   "hash": "200d4fc7bc0b3a01",
+   "partner": "etipos",
+   "suma": "10",
+   "typ": "FREE SPINOV",
+   "nazov": "Bonusy troch kráľov",
+   "druh": "akcia",
+   "podmienky": "Prihlás sa → 10 FS",
+   "hodnota_spinu": "0,04€",
+   "detaily": {},
+   "plati_do_text": "1.1. (23:59)",
+   "plati_do_ts": 1798844399,
+   "opakovanie": "",
+   "hodnotenie": "",
+   "casino": "eTIPOS",
+   "strana": "/etipos-casino/"
+  },
+  {
+   "hash": "4a17a9f145b3bb24",
    "partner": "nike",
-   "suma": "30",
+   "suma": "50",
    "typ": "FREE SPINOV",
    "nazov": "Štedrý december",
    "druh": "akcia",
-   "podmienky": "Pretoč 30€ na 0,20€ → 30 FS",
+   "podmienky": "Pretoč 80€ na 0,20€ → 50 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "31.12. (23:59)",
-   "plati_do_ts": 1830293999,
+   "plati_do_text": "1.1. (23:59)",
+   "plati_do_ts": 1798844399,
    "opakovanie": "",
    "hodnotenie": "",
    "casino": "Niké",
@@ -206,24 +223,21 @@
    "strana": "/doxxbet-casino/"
   },
   {
-   "hash": "f0f00d09c072f200",
-   "partner": "doxxbet",
-   "suma": "50",
+   "hash": "ade14e18b7af7079",
+   "partner": "doublestar",
+   "suma": "10",
    "typ": "FREE SPINOV",
-   "nazov": "Nočné kasíno – večerné pretočenie",
+   "nazov": "Double Vianoce",
    "druh": "akcia",
-   "podmienky": "Každých 50 € obratu na hrách zo záložky Kasíno = 10 FS, najviac 50 FS za obrat 250 €. Prvá stávka slúži na registráciu a nezapočítava sa.",
-   "hodnota_spinu": "0,05–0,20 € podľa hry.",
-   "detaily": {
-    "čas": "Denne 20:00–03:00, akcia od 23.12.2026 do odvolania.",
-    "platnosť odmeny": "30 dní od pripísania. Live Casino a stolové hry sa do obratu nepočítajú."
-   },
-   "plati_do_text": "",
-   "plati_do_ts": "",
+   "podmienky": "Pretoč 1€ → 10 FS",
+   "hodnota_spinu": "0,10€",
+   "detaily": {},
+   "plati_do_text": "1.1. (23:59)",
+   "plati_do_ts": 1798844399,
    "opakovanie": "",
    "hodnotenie": "",
-   "casino": "DOXXbet",
-   "strana": "/doxxbet-casino/"
+   "casino": "DoubleStar",
+   "strana": "/doublestar-casino/"
   },
   {
    "hash": "c940e48875406c96",
@@ -232,15 +246,32 @@
    "typ": "FREE SPINOV",
    "nazov": "Double Vianoce",
    "druh": "akcia",
-   "podmienky": "Pretoč 250€ → 20 FS",
+   "podmienky": "Vyhraj 200€ → 20 FS",
    "hodnota_spinu": "0,20€",
    "detaily": {},
-   "plati_do_text": "31.12. (23:59)",
-   "plati_do_ts": 1830293999,
+   "plati_do_text": "1.1. (23:59)",
+   "plati_do_ts": 1798844399,
    "opakovanie": "",
    "hodnotenie": "",
    "casino": "DoubleStar",
    "strana": "/doublestar-casino/"
+  },
+  {
+   "hash": "557d28cd06183797",
+   "partner": "nike",
+   "suma": "50",
+   "typ": "FREE SPINOV",
+   "nazov": "Piatkový bonus",
+   "druh": "akcia",
+   "podmienky": "Vlož 40€, podaj tiket za 40€, kurz min. 1.80",
+   "hodnota_spinu": "",
+   "detaily": {},
+   "plati_do_text": "Každý piatok",
+   "plati_do_ts": 1798844399,
+   "opakovanie": "piatok",
+   "hodnotenie": "",
+   "casino": "Niké",
+   "strana": "/nike-casino/"
   },
   {
    "hash": "8c32fabd8e5f19a9",
@@ -258,15 +289,145 @@
     "odmenených hráčov": "166 najlepších v rebríčku",
     "prvé miesto": "80 free spinov"
    },
-   "plati_do_text": "Utorok - štvrtok 00:00 – 23:59",
+   "plati_do_text": "Piatok - pondelok 00:00 – 23:59",
    "plati_do_ts": "",
    "opakovanie": "",
    "hodnotenie": "",
    "casino": "eTIPOS",
    "strana": "/etipos-casino/"
+  },
+  {
+   "hash": "4adbc986ac54c3db",
+   "partner": "synottip",
+   "suma": "2 027",
+   "typ": "FREE SPINOV",
+   "nazov": "Novoročný turnaj",
+   "druh": "turnaj",
+   "podmienky": "1,00€ na zatočenie",
+   "hodnota_spinu": "",
+   "detaily": {
+    "dotácia turnaja": "2 027 free spinov",
+    "minimálna stávka": "1,00€ na zatočenie",
+    "hry do turnaja": "Všetky hry",
+    "odmenených hráčov": "100 hráčov",
+    "prvé miesto": "150 FS (0,60€ / spin)"
+   },
+   "plati_do_text": "do 1.1. (23:59)",
+   "plati_do_ts": 1798844399,
+   "opakovanie": "",
+   "hodnotenie": "",
+   "casino": "SYNOTtip",
+   "strana": "/synottip-casino/"
   }
  ],
  "akcie": [
+  {
+   "hash": "76646b11d4d1f335",
+   "first_seen": 1798762805,
+   "skoncila": null,
+   "partner": "kajot-intacto",
+   "suma": "1 000€",
+   "typ": "DOTÁCIA",
+   "nazov": "Novoročný turnaj",
+   "druh": "turnaj",
+   "podmienky": "0,20€ na zatočenie",
+   "hodnota_spinu": "",
+   "plati_do_text": "do 3.1. (23:55)",
+   "opakovanie": "",
+   "detaily": {
+    "dotácia turnaja": "1 000€ kredit",
+    "minimálna stávka": "0,20€ na zatočenie",
+    "hry do turnaja": "Všetky automaty",
+    "odmenených hráčov": "20 hráčov",
+    "prvé miesto": "200€ kredit"
+   },
+   "plati_do_ts": 1799016959,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798762805
+  },
+  {
+   "hash": "f0489207001b2d18",
+   "first_seen": 1798762805,
+   "skoncila": null,
+   "partner": "go4games",
+   "suma": "1 500€",
+   "typ": "DOTÁCIA",
+   "nazov": "Novoročný turnaj",
+   "druh": "turnaj",
+   "podmienky": "0,50€ na zatočenie",
+   "hodnota_spinu": "",
+   "plati_do_text": "do 3.1. (23:59)",
+   "opakovanie": "",
+   "detaily": {
+    "dotácia turnaja": "1 500€ kredit",
+    "minimálna stávka": "0,50€ na zatočenie",
+    "hry do turnaja": "Vybrané hry",
+    "odmenených hráčov": "15 hráčov",
+    "prvé miesto": "400€ kredit"
+   },
+   "plati_do_ts": 1799017199,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798762805
+  },
+  {
+   "hash": "c646b366b085a5e2",
+   "first_seen": 1798762805,
+   "skoncila": null,
+   "partner": "kajot-intacto",
+   "suma": "27",
+   "typ": "FREE SPINOV",
+   "nazov": "Denný VIP bonus – za pretočenie",
+   "druh": "akcia",
+   "podmienky": "Pretoč 26€ → 27 FS",
+   "hodnota_spinu": "0,10€",
+   "plati_do_text": "Každý piatok",
+   "opakovanie": "piatok",
+   "detaily": {},
+   "plati_do_ts": 1798844399,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798762805
+  },
+  {
+   "hash": "4ee2eb95207ca1ce",
+   "first_seen": 1798762805,
+   "skoncila": null,
+   "partner": "kajot-intacto",
+   "suma": "27",
+   "typ": "FREE SPINOV",
+   "nazov": "Denný bonus – za pretočenie",
+   "druh": "akcia",
+   "podmienky": "Pretoč 26€ → 27 FS",
+   "hodnota_spinu": "0,10€",
+   "plati_do_text": "Každý piatok",
+   "opakovanie": "piatok",
+   "detaily": {},
+   "plati_do_ts": 1798844399,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798762805
+  },
+  {
+   "hash": "23eb6523ccb80d6f",
+   "first_seen": 1798762805,
+   "skoncila": null,
+   "partner": "allwyn",
+   "suma": "20€",
+   "typ": "KREDIT",
+   "nazov": "Nový rok",
+   "druh": "akcia",
+   "podmienky": "Pretoč 20€ na 0,50€ otočke → 20€ kredit",
+   "hodnota_spinu": "",
+   "plati_do_text": "1.1. (23:59)",
+   "opakovanie": "",
+   "detaily": {},
+   "plati_do_ts": 1798844399,
+   "plati_od_ts": null,
+   "stav": "aktivna",
+   "last_seen": 1798762805
+  },
   {
    "hash": "c91fbff5402ed82e",
    "first_seen": 1798731007,
@@ -284,7 +445,7 @@
    "plati_do_ts": 1799621940,
    "plati_od_ts": 1799449200,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "ac0b4458cf9b8242",
@@ -308,7 +469,7 @@
    "plati_do_ts": 1799535540,
    "plati_od_ts": 1799190060,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "ad82f09868fa9583",
@@ -327,7 +488,7 @@
    "plati_do_ts": 1924988340,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "e6462968d7e10aa7",
@@ -346,7 +507,7 @@
    "plati_do_ts": 1924988340,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "a719346317e38c8d",
@@ -365,12 +526,12 @@
    "plati_do_ts": 1924988340,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "2e4d62a6ed84a928",
    "first_seen": 1798590008,
-   "skoncila": null,
+   "skoncila": 1798762805,
    "partner": "go4games",
    "suma": "1 200€",
    "typ": "DOTÁCIA",
@@ -389,7 +550,7 @@
    },
    "plati_do_ts": 1830293999,
    "plati_od_ts": null,
-   "stav": "aktivna",
+   "stav": "skoncila",
    "last_seen": 1798758305
   },
   {
@@ -433,7 +594,7 @@
   {
    "hash": "f9a2025e18ceb1ab",
    "first_seen": 1798585507,
-   "skoncila": null,
+   "skoncila": 1798762805,
    "partner": "allwyn",
    "suma": "6 000€",
    "typ": "DOTÁCIA",
@@ -452,7 +613,7 @@
    },
    "plati_do_ts": 1830293999,
    "plati_od_ts": null,
-   "stav": "aktivna",
+   "stav": "skoncila",
    "last_seen": 1798758305
   },
   {
@@ -476,7 +637,7 @@
    "plati_do_ts": 1799103599,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "ecf1caea6636e5c3",
@@ -495,7 +656,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "65f5ebb69454c044",
@@ -514,7 +675,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "19a42e590e6441d8",
@@ -533,7 +694,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "6bde8f9a3b1c47de",
@@ -552,7 +713,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "c613b0e27e82f307",
@@ -571,7 +732,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "63772ac239fe105d",
@@ -590,7 +751,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "61e0945501aef926",
@@ -609,7 +770,7 @@
    "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "stav": "aktivna",
-   "last_seen": 1798758305
+   "last_seen": 1798762805
   },
   {
    "hash": "054d2be3bc875e16",
@@ -658,7 +819,7 @@
   {
    "hash": "53eaeec4f44c2770",
    "first_seen": 1798698607,
-   "skoncila": null,
+   "skoncila": 1798762805,
    "partner": "kajot-intacto",
    "suma": "26",
    "typ": "FREE SPINOV",
@@ -671,7 +832,7 @@
    "detaily": {},
    "plati_do_ts": 1799362799,
    "plati_od_ts": null,
-   "stav": "aktivna",
+   "stav": "skoncila",
    "last_seen": 1798758305
   },
   {
@@ -709,7 +870,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -733,7 +894,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798029008,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -2044,10 +2205,10 @@
    "plati_do_ts": 1830293999,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798698607,
    "last_seen": 1798758305,
-   "skoncila": null
+   "skoncila": 1798762805
   },
   {
    "hash": "47f3daabad65a6bb",
@@ -4158,27 +4319,6 @@
    "skoncila": 1798412708
   },
   {
-   "hash": "5ffe95c738d550e4",
-   "partner": "allwyn",
-   "suma": "10",
-   "typ": "FREE SPINOV",
-   "nazov": "Nové hry SYNOT",
-   "druh": "akcia",
-   "podmienky": "Pretoč 10€ → 10 FS",
-   "hodnota_spinu": "0,50€",
-   "detaily": {
-    "odkaz": "/allwyn-nove-hry"
-   },
-   "plati_do_text": "1.11. (23:59)",
-   "plati_do_ts": 1793573999,
-   "plati_od_ts": null,
-   "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1793146807,
-   "last_seen": 1793557806,
-   "skoncila": 1793574307
-  },
-  {
    "hash": "7c059a3de2fd5895",
    "partner": "kajot-intacto",
    "suma": "80",
@@ -4392,25 +4532,6 @@
    "skoncila": 1795825206
   },
   {
-   "hash": "2656def19135405d",
-   "partner": "rebuy-stars",
-   "suma": "40",
-   "typ": "FREE SPINOV",
-   "nazov": "HRA TÝŽDŇA: Vampire Bride",
-   "druh": "akcia",
-   "podmienky": "Pretoč 200€ → 40 FS",
-   "hodnota_spinu": "0,20€",
-   "detaily": {},
-   "plati_do_text": "30.10. (23:59)",
-   "plati_do_ts": 1793401199,
-   "plati_od_ts": null,
-   "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1792974008,
-   "last_seen": 1793557806,
-   "skoncila": 1793574307
-  },
-  {
    "hash": "e61d596bcbce221c",
    "partner": "allwyn",
    "suma": "10",
@@ -4557,31 +4678,6 @@
    "skoncila": 1795998008
   },
   {
-   "hash": "f93fe5f67ad841d3",
-   "partner": "go4games",
-   "suma": "2 000€",
-   "typ": "DOTÁCIA",
-   "nazov": "Čarodejnícky turnaj",
-   "druh": "turnaj",
-   "podmienky": "0,50€ na zatočenie",
-   "hodnota_spinu": "",
-   "detaily": {
-    "dotácia turnaja": "2 000€ kredit",
-    "minimálna stávka": "0,50€ na zatočenie",
-    "hry do turnaja": "Vybrané hry",
-    "odmenených hráčov": "15 hráčov",
-    "prvé miesto": "400€ kredit"
-   },
-   "plati_do_text": "do 1.11. (23:59)",
-   "plati_do_ts": 1793573999,
-   "plati_od_ts": null,
-   "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1793319607,
-   "last_seen": 1793557806,
-   "skoncila": 1793574307
-  },
-  {
    "hash": "424efd8c4e7d59a4",
    "partner": "kajot-intacto",
    "suma": "50",
@@ -4614,29 +4710,10 @@
    "plati_do_ts": 1799362799,
    "plati_od_ts": null,
    "opakovanie": "štvrtok",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798698607,
    "last_seen": 1798758305,
-   "skoncila": null
-  },
-  {
-   "hash": "189f811fb957b41c",
-   "partner": "rebuy-stars",
-   "suma": "100",
-   "typ": "FREE SPINOV",
-   "nazov": "Halloween Špeciál: Koleso Šťastia",
-   "druh": "akcia",
-   "podmienky": "Zahraj za 100 / 200 / 500€ → zatočenie Kolesom šťastia (víkend); hlavné výhry až 100 FS alebo 50€ kredit",
-   "hodnota_spinu": "1,00€",
-   "detaily": {},
-   "plati_do_text": "1.11. (23:59)",
-   "plati_do_ts": 1793573940,
-   "plati_od_ts": 1793401200,
-   "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1792668608,
-   "last_seen": 1793557806,
-   "skoncila": 1793574307
+   "skoncila": 1798762805
   },
   {
    "hash": "a0e17c77cb4f6c4d",
@@ -4660,7 +4737,7 @@
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1792495733,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -4698,7 +4775,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1792420205,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -4712,13 +4789,13 @@
    "hodnota_spinu": "0,50€",
    "detaily": {},
    "plati_do_text": "Každý piatok (23:59)",
-   "plati_do_ts": 1798239599,
+   "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "opakovanie": "piatok",
-   "stav": "skoncila",
-   "first_seen": 1798153507,
-   "last_seen": 1798223408,
-   "skoncila": 1798239907
+   "stav": "aktivna",
+   "first_seen": 1798762805,
+   "last_seen": 1798762805,
+   "skoncila": null
   },
   {
    "hash": "e28395e098338016",
@@ -4734,10 +4811,10 @@
    "plati_do_ts": 1799362799,
    "plati_od_ts": null,
    "opakovanie": "štvrtok",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798698607,
    "last_seen": 1798758305,
-   "skoncila": null
+   "skoncila": 1798762805
   },
   {
    "hash": "2f97209ef7fbba36",
@@ -4753,10 +4830,10 @@
    "plati_do_ts": 1799362799,
    "plati_od_ts": null,
    "opakovanie": "štvrtok",
-   "stav": "aktivna",
+   "stav": "skoncila",
    "first_seen": 1798698607,
    "last_seen": 1798758305,
-   "skoncila": null
+   "skoncila": 1798762805
   },
   {
    "hash": "95350898355218de",
@@ -4809,17 +4886,17 @@
    "typ": "FREE SPINOV",
    "nazov": "Denný bonus – za pretočenie",
    "druh": "akcia",
-   "podmienky": "Pretoč 60€ na Apollo Games → 30 FS",
+   "podmienky": "Pretoč 60€ na Joker Strong → 30 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "30.12. (23:59)",
-   "plati_do_ts": 1798671599,
+   "plati_do_text": "1.1. (23:59)",
+   "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1798499107,
-   "last_seen": 1798676407,
-   "skoncila": 1798698607
+   "stav": "aktivna",
+   "first_seen": 1798762805,
+   "last_seen": 1798762805,
+   "skoncila": null
   },
   {
    "hash": "2772f184dd228d5e",
@@ -4881,7 +4958,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1798412708,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -4923,7 +5000,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1793319607,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -4947,7 +5024,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1797203107,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -4985,14 +5062,14 @@
     "odmenených hráčov": "20 hráčov",
     "prvé miesto": "50 x 1,00€ free spiny"
    },
-   "plati_do_text": "27.12. (23:59)",
-   "plati_do_ts": 1798412399,
+   "plati_do_text": "3.1. (23:59)",
+   "plati_do_ts": 1799017199,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1798153507,
-   "last_seen": 1798396207,
-   "skoncila": 1798412708
+   "stav": "aktivna",
+   "first_seen": 1798762805,
+   "last_seen": 1798762805,
+   "skoncila": null
   },
   {
    "hash": "44241e2b3530911b",
@@ -5029,14 +5106,14 @@
    "podmienky": "Vlož 100€, pretoč 100€ → 50 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "27.12. (23:59)",
-   "plati_do_ts": 1798412399,
+   "plati_do_text": "3.1. (23:59)",
+   "plati_do_ts": 1799017199,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1798153507,
-   "last_seen": 1798396207,
-   "skoncila": 1798412708
+   "stav": "aktivna",
+   "first_seen": 1798762805,
+   "last_seen": 1798762805,
+   "skoncila": null
   },
   {
    "hash": "d6a1eea8471377f4",
@@ -5048,14 +5125,14 @@
    "podmienky": "Vlož 40€, pretoč 40€ → 20 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "27.12. (23:59)",
-   "plati_do_ts": 1798412399,
+   "plati_do_text": "3.1. (23:59)",
+   "plati_do_ts": 1799017199,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1798153507,
-   "last_seen": 1798396207,
-   "skoncila": 1798412708
+   "stav": "aktivna",
+   "first_seen": 1798762805,
+   "last_seen": 1798762805,
+   "skoncila": null
   },
   {
    "hash": "47905f0003ca540c",
@@ -5073,7 +5150,7 @@
    "opakovanie": "denne",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -5092,7 +5169,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -5111,7 +5188,7 @@
    "opakovanie": "",
    "stav": "aktivna",
    "first_seen": 1791645970,
-   "last_seen": 1798758305,
+   "last_seen": 1798762805,
    "skoncila": null
   },
   {
@@ -5121,17 +5198,17 @@
    "typ": "FREE SPINOV",
    "nazov": "Denný bonus EXTRA",
    "druh": "akcia",
-   "podmienky": "Pretoč 200€ na Apollo Games → 70 FS",
+   "podmienky": "Pretoč 200€ na Joker Strong → 70 FS",
    "hodnota_spinu": "0,10€",
    "detaily": {},
-   "plati_do_text": "30.12. (23:59)",
-   "plati_do_ts": 1798671599,
+   "plati_do_text": "1.1. (23:59)",
+   "plati_do_ts": 1798844399,
    "plati_od_ts": null,
    "opakovanie": "",
-   "stav": "skoncila",
-   "first_seen": 1798153507,
-   "last_seen": 1798676407,
-   "skoncila": 1798698607
+   "stav": "aktivna",
+   "first_seen": 1798762805,
+   "last_seen": 1798762805,
+   "skoncila": null
   },
   {
    "hash": "b4b27acc89ebbeab",
